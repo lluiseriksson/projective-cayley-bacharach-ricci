@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\BE}{\mathrm{BE}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\GE}{\mathrm{GE}}
+\newcommand{\CMLSI}{\mathrm{CMLSI}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\affdim}{\operatorname{affdim}}
+
+\title{\textbf{Projective Invariance, Cayley--Bacharach Moduli, and Two-Sided SOS Rigidity for Entropic Ricci Curvature of Schur Multiplier Semigroups}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 5, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For any symmetric Schur-multiplier quantum Markov semigroup (QMS) $P_t(X) = e^{-tA}\circ X$ on $M_d(\C)$ with squared Euclidean distance matrix $A_{ij} = \|v_i - v_j\|^2$ ($V = \{v_1, \dots, v_d\} \subset \R^r$ distinct, $\affdim(V) = r$), strict positivity of the complete Bakry--\'Emery curvature $\kappa_{\BE}^{\cb}(\mathcal{L}_A) > 0$ enforces an unconditional all-dimension B\'ezout ceiling $|V| \le 2^r$, saturated by affine hypercubes $M(Q_r)$, while edge-symmetric operator sums of squares (SOS) lift $\kappa_{\BE}^{\cb}$ to all Kubo--Ando operator means and complete modified logarithmic Sobolev inequalities ($\CMLSI$) on $M(Q_r)$ and orthogonal-axis-scaled cross-polytopes \cite{ErikssonC11}. Two fundamental structural questions remained open: (1) whether extremal $2^r$-point positive-curvature configurations in $r \ge 3$ must be affine hypercubes $M(Q_r)$, and (2) whether linear operator SOS factorizations extend beyond edge-symmetric polytopes to general quadrilaterals, curved complete intersections, and arbitrary simplices. We resolve both questions cleanly through four main theorems.
+
+First (\emph{Full $\PGL_{r+1}(\R)$ Projective Invariance}, Theorem~\ref{thm:proj_inv}), strict positivity $\kappa_{\BE}^{\cb}(\mathcal{L}_V) > 0$ is not merely $\Aff(r,\R)$-invariant but fully invariant under every real projective transformation $\Phi \in \PGL_{r+1}(\R)$ whose polar hyperplane misses $V$; under pure perspective $\Phi_c(x) = x/(1 + c^T x)$, vertex-$0$ quadratic interpolants transform explicitly by the rank-$2$ shift $\widetilde{S}^{(0)}(e) = S^{(0)}(e) + \frac{1}{2}(c e^T + e c^T)$.
+
+Second (\emph{Cayley--Bacharach Classification, Moduli Explosion, and Universal Jacobian--Hessian Curvature Law}, Theorem~\ref{thm:cb_moduli}), every $2^r$-point real affine transversal complete intersection $V = \{Q_1 = \dots = Q_r = 0\} \subset \R^r$ of $r$ real quadrics satisfies $\kappa_{\BE}^{\cb}(\mathcal{L}_V) > 0$ and obeys the exact closed-form law
+\[
+\kappa_{\BE}^{\cb}(\mathcal{L}_V) = \kappa_{\BE}^{\sa}(\mathcal{L}_V) = \min_{1 \le i \le 2^r} 4\,\lambda_{\min}\!\bigl(J_i^T \mathcal{H}^{-1} J_i\bigr), \qquad J_i := DQ(v_i), \quad \mathcal{H}_{\alpha\beta} := \Tr(H_\alpha H_\beta),
+\]
+via Koszul uniqueness ($\dim I(V)_2 = r$), with a matching converse whenever $\{F_1 = \dots = F_r = 0\} \subset \PP^r_{\C}$ is zero-dimensional (and unconditionally for $r \in \{1, 2\}$). This refutes hypercube and projective-hypercube rigidity in every $r \ge 3$: the moduli excess $\dim\Gr(r, \binom{r+2}{2}) - \dim\PGL_{r+1} > 0$ equals $6$ at $r = 3$ and $20$ at $r = 4$, illustrated by an explicit Galois-rational $8$-tuple $V_{\mathrm{CB}} \subset \Q^3$ (eighth point $(\frac{3213}{3629}, \frac{119}{3629}, \frac{756}{3629})$) with all $70$ coplanarity determinants nonzero.
+
+Third (\emph{Exact Involution and Parallelogram-Face No-Go Rigidity of Two-Sided Linear Operator SOS}, Theorem~\ref{thm:sos_rigidity}), on any $2^r$-point complete intersection the canonical edge matrices satisfy $L_{ij}^{\mathrm{left}} = \frac{1}{2}(I_r - J_i^{-1}J_j)$ and $L_{ij}^{\mathrm{right}} = \frac{1}{2}(I_r - J_j^{-1}J_i)$, agreeing for all $i,j$ \emph{if and only if} $(J_i^{-1}J_j)^2 = I_r$ \emph{if and only if} $V = M(Q_r)$ is an affine parallelepiped. Even relaxing both edge symmetry and tensor symmetry to arbitrary two-sided linear factorizations $L_{ij} = -T_{\mathrm{left}}^{(i)}\cdot(v_i - v_j) = +T_{\mathrm{right}}^{(j)}\cdot(v_i - v_j)$, explicit left-nullspace obstructions prove feasibility on $\{(0,0),(1,0),(0,1),(a,b)\}$ \emph{if and only if} $(a,b) \in \{(1,1),(-1,1),(1,-1)\}$, forcing every coplanar $4$-tuple of any two-sided-SOS-admissible configuration in $\R^r$ ($r \ge 2$) to be a parallelogram.
+
+Fourth (\emph{Hereditary Subset Lifting, Unified $K_d$ Edge-Symmetric SOS, and Universal Strictly Positive Kubo--Ando Bounds on All Simplices}, Theorem~\ref{thm:simplex_sos}), any edge-symmetric SOS restricts hereditarily to every subset $V' \subseteq V$---yielding exact $\kappa_{\CM,\Lambda}^{\cb} = \kappa_{\BE}^{\cb} = \min_\alpha L_\alpha^2$ on all right triangles and orthogonal-corner simplices---while the explicit one-line operator $L_{ij} = \frac{2}{d+2}P_{ij} + \frac{d}{d+2}P_W$ achieves exact SOS spectrum $\{\frac{d^3-d^2+4d-1}{d(d+2)^2}, \frac{d}{d+2}\}$ on every regular simplex $K_d$ ($d \ge 2$). Combining $\Aff(r,\R)$-transport of $K_{r+1}$ with corner-parallelepiped embeddings proves strictly positive universal Kubo--Ando curvature $\GE_\Lambda^{\cb}(\kappa, \infty)$ and $\CMLSI \ge 2\kappa > 0$ for \emph{every} non-degenerate $(r+1)$-point simplex $T \subset \R^r$ ($r \ge 1$). All algebraic cores and exact rational matrix certificates are independently verified by 16 standalone \texttt{Init}-only Lean~4.36.0 theorems and an AST-audited zero-float Python suite (\texttt{ZERO\_FLOAT\_AST\_CLEAN}, \texttt{master\_sha256}: \texttt{c1def954\dots e0651}).
+\end{abstract}
+
+\section{Introduction}
+
+Symmetric Schur-multiplier quantum Markov semigroups (QMS) on $M_d(\C)$,
+\begin{equation}\label{eq:schur_qms}
+P_t(X) = e^{-tA} \circ X, \qquad \mathcal{L}_A(X) = -A \circ X = -\sum_{\alpha=1}^r [D_\alpha, [D_\alpha, X]],
+\end{equation}
+correspond via Schoenberg's theorem \cite{Schoenberg1938} to finite Euclidean point configurations $V = \{v_1, \dots, v_d\} \subset \R^r$ with $A_{ij} = \|v_i - v_j\|^2$ and commuting diagonal Lindblad matrices $D_\alpha = \diag(v_{1,\alpha}, \dots, v_{d,\alpha})$. Because the derivations $\delta_\alpha = i[D_\alpha, \cdot]$ pairwise commute, $\kappa_{\CM,\Lambda}^{\cb}(\mathcal{L}_A) \ge 0$ holds automatically for every symmetric Kubo--Ando operator mean $\Lambda$ \cite{CarlenMaas2017,WirthZhang2021,MunchWirthZhang2024}.
+
+Recent work \cite{ErikssonC11} established an exact Hadamard-square Gram law with universal zero entanglement drop ($\kappa_{\BE}^{\sa} = \kappa_{\BE}^{\PPT} = \kappa_{\BE}^{\cb} = \min_i \sup\{\kappa \ge 0 : G^{(i)} \circ G^{(i)} \ge \kappa\, G^{(i)}\}$), an exact generic positivity threshold $d_{\mathrm{gen}}(r) = \binom{r+1}{2}+1$, an unconditional all-dimension projective B\'ezout cap $|V| \le 2^r$ (saturated by affine hypercubes $M(Q_r)$), and a weighted harmonic-mean resolvent identity paired with an edge-symmetric operator sum-of-squares (SOS) proof lifting $\kappa_{\BE}^{\cb}$ to all Kubo--Ando means and $\CMLSI$ on affine parallelepipeds $M(Q_r)$ and orthogonal-axis-scaled cross-polytopes $O\,\diag(\lambda)\beta_r$.
+
+Two natural structural problems emerged immediately from \cite{ErikssonC11}:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{Extremal $2^r$-point rigidity (Open Problem~2 of \cite{ErikssonC11}):} For $r \ge 3$, is every $2^r$-point configuration $V \subset \R^r$ with $\kappa_{\BE}^{\cb}(\mathcal{L}_V) > 0$ necessarily an affine hypercube $M(Q_r)$, or do non-parallelepiped complete intersections of $r$ quadrics survive at the B\'ezout ceiling $|V| = 2^r$?
+\item \emph{Reach and obstruction of linear operator SOS (Open Problem~1 of \cite{ErikssonC11}):} Can linear edge-multiplier operator SOS certificates be relaxed (dropping edge symmetry $L_{ij} = L_{ji}$ and tensor symmetry $T^{(i)}_{\alpha;\beta\gamma} = T^{(i)}_{\alpha;\gamma\beta}$) to prove $\GE_\Lambda^{\cb}(\kappa_{\BE}^{\cb}, \infty)$ on general quadrilaterals, curved $2^r$-point complete intersections, and arbitrary simplices (triangles, tetrahedra)?
+\end{enumerate}
+
+This paper answers both questions decisively and exposes an unexpected projective-geometric backbone behind Schur-multiplier entropic Ricci curvature. On the algebraic-geometric side, we show that strict positivity $\kappa_{\BE}^{\cb}(\mathcal{L}_V) > 0$ is invariant under the \emph{full projective group} $\PGL_{r+1}(\R)$ (Theorem~\ref{thm:proj_inv}), classify extremal $2^r$-point complete intersections via the Koszul resolution and an exact \emph{Universal Jacobian--Hessian Curvature Law} $\kappa_{\BE}^{\cb}(\mathcal{L}_V) = \min_i 4\lambda_{\min}(J_i^T \mathcal{H}^{-1} J_i)$, and refute both affine-hypercube and projective-hypercube rigidity in every $r \ge 3$ with an explicit Galois-rational $8$-tuple $V_{\mathrm{CB}} \subset \Q^3$ having zero coplanar $4$-tuples (Theorem~\ref{thm:cb_moduli}).
+
+On the operator-SOS side, we prove a sharp \emph{no-go rigidity theorem} (Theorem~\ref{thm:sos_rigidity}): among $2^r$-point complete intersections, canonical edge symmetry $L_{ij}^{\mathrm{left}} = L_{ij}^{\mathrm{right}}$ forces $(J_i^{-1}J_j)^2 = I_r$ and hence $V = M(Q_r)$; even more strongly, \emph{arbitrary} two-sided non-symmetric linear edge-multiplier SOS systems are algebraically infeasible on every non-parallelogram quadrilateral in $\R^2$, forcing every coplanar $4$-tuple of any two-sided-SOS-admissible configuration in $\R^r$ ($r \ge 2$) to be a parallelogram. Conversely, on the positive side (Theorem~\ref{thm:simplex_sos}), hereditary subset lifting immediately delivers exact universal Kubo--Ando curvature on all right triangles and orthogonal-corner simplices, while an explicit one-line edge-symmetric operator $L_{ij} = \frac{2}{d+2}P_{ij} + \frac{d}{d+2}P_W$ unifies all regular simplices $K_d$ ($d \ge 2$) inside the exact edge-symmetric SOS framework and yields strictly positive universal Kubo--Ando curvature and $\CMLSI$ on \emph{every} non-degenerate $(r+1)$-point simplex $T \subset \R^r$ ($r \ge 1$).
+
+\section{Self-Contained Preliminaries: Dual Variational Law and Two-Sided Operator SOS}\label{sec:prelim}
+
+To make this paper completely self-contained, we briefly recall and verify the two foundational reductions for a symmetric Schur-multiplier QMS $\mathcal{L}_A(X) = -A \circ X = -\sum_{\alpha=1}^r [D_\alpha, [D_\alpha, X]]$ associated with $d \ge 2$ distinct points $V = \{v_1, \dots, v_d\} \subset \R^r$ ($\affdim(V) = r$). Set $G^{(i)}_{jl} := \langle v_j - v_i, v_l - v_i\rangle$, $W_i := \spanop\{v_j - v_i : 1 \le j \le d\} = \R^r$, and $\widetilde{D}_\beta := D_\beta \otimes I_k$, $\delta_\alpha := i[\widetilde{D}_\alpha, \cdot]$ on $M_d(\C) \otimes M_k(\C)$.
+
+\begin{proposition}[Hadamard-Square Dual Law and Two-Sided Operator SOS Criterion]\label{prop:prelim}
+Let $V = \{v_1, \dots, v_d\} \subset \R^r$ consist of $d \ge 2$ distinct points with $\affdim(V) = r$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textbf{Dual variational Bakry--\'Emery law:} $\kappa_{\BE}^{\sa}(\mathcal{L}_A) = \kappa_{\BE}^{\PPT}(\mathcal{L}_A) = \kappa_{\BE}^{\cb}(\mathcal{L}_A) = \min_{1 \le i \le d} \kappa^{(i)}(V)$, where
+\begin{equation}\label{eq:dual_var}
+\kappa^{(i)}(V) = \inf_{\substack{e \in \R^r\\ \|e\|=1}} \sup\Bigl\{\|S\|_{\HS}^{-2} : S \in \Sym^2(\R^r),\; \langle v_j - v_i, S(v_j - v_i)\rangle = \langle e, v_j - v_i\rangle \;\forall j\Bigr\},
+\end{equation}
+with $\sup \emptyset = 0$. Moreover, for every symmetric Kubo--Ando operator mean $\Lambda$ whose representing function $f(t) = \Lambda(1, t)$ is slowly varying at $0^+$ (meaning $\lim_{\varepsilon\to 0^+} f(\varepsilon c)/f(\varepsilon) = 1$ for all $c > 0$, including the Carlen--Maas logarithmic mean $\Lambda_{\log}$), $\kappa_{\CM,\Lambda}^{\cb}(\mathcal{L}_A) \le \kappa_{\BE}^{\sa}(\mathcal{L}_A) = \kappa_{\BE}^{\cb}(\mathcal{L}_A)$.
+\item \textbf{Two-sided linear operator SOS criterion:} Let $\kappa > 0$. Suppose there exist $r \times r$ edge matrices $\{L_{ij}\}_{1 \le i,j \le d}$ ($L_{ii} = 0$) and (not necessarily symmetric) linear maps $T_{\mathrm{left}}^{(i)}, T_{\mathrm{right}}^{(j)} : \R^{r \times r} \to \R^r$ with $\|T_{\mathrm{left}}^{(i)}\|_{\HS\to\ell_2}^2 \le \kappa^{-1}$ and $\|T_{\mathrm{right}}^{(j)}\|_{\HS\to\ell_2}^2 \le \kappa^{-1}$ such that
+\begin{equation}\label{eq:two_sided_sos}
+L_{ij} = -T_{\mathrm{left}}^{(i)}\cdot(v_i - v_j) = +T_{\mathrm{right}}^{(j)}\cdot(v_i - v_j) \quad\text{and}\quad L_{ij}(v_i - v_j) = v_i - v_j \qquad \forall\, i \neq j,
+\end{equation}
+where $(T\cdot u)_{\alpha\gamma} := \sum_{\beta=1}^r T_{\alpha;\beta\gamma} u_\beta$. Equivalently, \eqref{eq:two_sided_sos} holds for some $T_{\mathrm{left}}^{(i)}, T_{\mathrm{right}}^{(j)}$ of norm squared $\le \kappa^{-1}$ if and only if $L_{ij}(v_i - v_j) = v_i - v_j$ ($\forall i \neq j$) together with the $2d$ block-PSD inequalities
+\begin{equation}\label{eq:two_sided_psd}
+\frac{1}{\kappa}\bigl(G^{(i)} \otimes I_r\bigr) - \Bigl[L_{ij}^T L_{il}\Bigr]_{j,l=1}^d \succeq 0 \quad (\forall i), \qquad
+\frac{1}{\kappa}\bigl(G^{(j)} \otimes I_r\bigr) - \Bigl[L_{ij}^T L_{lj}\Bigr]_{i,l=1}^d \succeq 0 \quad (\forall j).
+\end{equation}
+Then $\mathcal{L}_A$ satisfies $\GE_\Lambda^{\cb}(\kappa, \infty)$ for \emph{every} symmetric Kubo--Ando operator mean $\Lambda$, and hence $\CMLSI(\mathcal{L}_A) \ge 2\kappa$. Moreover, \eqref{eq:two_sided_sos} is invariant under $\Aff(r, \R)$ via $T_{M(V)}^{(i)} := M \circ T_V^{(i)} \circ (M^{-1}\otimes M^{-1})$ ($L_{ij} \mapsto M L_{ij} M^{-1}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(i)} On matrix units $E_{ij}$, direct substitution gives $\Gamma_1(E_{ij}, E_{kl}) = \delta_{ik} G^{(i)}_{jl} E_{jl}$ and $\Gamma_2(E_{ij}, E_{kl}) = \delta_{ik} (G^{(i)}_{jl})^2 E_{jl}$. Thus $\Gamma_2^{(k)} \ge \kappa\,\Gamma_1^{(k)}$ holds for all $k \ge 1$ iff $G^{(i)} \circ G^{(i)} \ge \kappa\, G^{(i)}$ for all $i$ (matched unassistedly by the rank-$2$ Hermitian witness $X = \sum_{j \neq i} w_j(E_{ij} + E_{ji})$ at $|\psi\rangle = (d-1)^{-1/2}\sum_{j \neq i}|j\rangle$), and finite-dimensional Hilbert-space duality between $\Phi_1(w) = \sum_j w_j(v_j - v_i)$ and $\Phi_2(w) = \sum_j w_j(v_j - v_i)^{\otimes 2}$ yields \eqref{eq:dual_var}. The upper bound $\kappa_{\CM,\Lambda}^{\cb} \le \kappa_{\BE}^{\sa}$ follows by boundary linearization on $\rho_\varepsilon = \frac{1}{1+\varepsilon}\sigma\otimes|0\rangle\langle 0| + \frac{\varepsilon}{1+\varepsilon}\sigma\otimes|1\rangle\langle 1|$, $\Psi = X \otimes \sigma_x$ (see \cite[Rem.~2.2]{ErikssonC11}).
+
+\textbf{(ii)} For any weighted harmonic mean $H_s(L_\rho, R_\rho) = ((1-s)L_\rho^{-1} + s R_\rho^{-1})^{-1}$ ($s \in (0, 1)$), set $Y_\alpha := H_s(L_\rho, R_\rho)\delta_\alpha(X)$, $Z_\alpha := \rho^{-1}Y_\alpha$, $W_\alpha := Y_\alpha \rho^{-1}$, so $(1-s)Z_\alpha + s W_\alpha = \delta_\alpha(X)$ and $\rho Z_\alpha = W_\alpha \rho = Y_\alpha$. Direct differentiation of $H_s(\rho)^{-1}H_s(\rho) = \id$ and $[\mathcal{L}, \delta_\alpha] = 0$ yields the exact resolvent identities \cite[Thm.~5.1(i)]{ErikssonC11}:
+\begin{align*}
+\mathcal{A}_{H_s}(\rho, X) &= (1-s)\sum_\alpha \|\rho^{1/2} Z_\alpha\|_{\HS}^2 + s\sum_\alpha \|W_\alpha \rho^{1/2}\|_{\HS}^2, \\
+\mathcal{B}_{H_s}(\rho, X) &= (1-s)\sum_{\alpha,\beta} \|\rho^{1/2}[\widetilde{D}_\beta, Z_\alpha]\|_{\HS}^2 + s\sum_{\alpha,\beta} \|[\widetilde{D}_\beta, W_\alpha]\rho^{1/2}\|_{\HS}^2.
+\end{align*}
+Define $(R(b)_\alpha)_{ij} := \sum_\gamma (L_{ij})_{\alpha\gamma} (b_\gamma)_{ij}$, so $R(\delta X)_\alpha = \delta_\alpha(X)$ identically. By \eqref{eq:two_sided_sos}, $R(W)_\alpha = -\sum_i P_i \sum_{\beta,\gamma} (T_{\mathrm{left}}^{(i)})_{\alpha;\beta\gamma}[\widetilde{D}_\beta, W_\gamma]$ and $R(Z)_\alpha = +\sum_j \sum_{\beta,\gamma} (T_{\mathrm{right}}^{(j)})_{\alpha;\beta\gamma}[\widetilde{D}_\beta, Z_\gamma] P_j$ ($P_i = |i\rangle\langle i| \otimes I_k$). Using $P_i P_{i'} = \delta_{ii'} P_i$ and the operator norm bounds on $T_{\mathrm{left}}^{(i)}, T_{\mathrm{right}}^{(j)}$ (equivalently \eqref{eq:two_sided_psd} by Douglas's lemma/Schur complement), we obtain $\sum_\alpha R(W)_\alpha^* R(W)_\alpha \le \kappa^{-1}\sum_{\beta,\gamma}[\widetilde{D}_\beta, W_\gamma]^*[\widetilde{D}_\beta, W_\gamma]$ and $\sum_\alpha R(Z)_\alpha R(Z)_\alpha^* \le \kappa^{-1}\sum_{\beta,\gamma}[\widetilde{D}_\beta, Z_\gamma][\widetilde{D}_\beta, Z_\gamma]^*$. Completing the square on $W_\alpha - R(W)_\alpha$ (traced against $\rho$ via $\rho W_\alpha^* = Y_\alpha^*$) and $Z_\alpha - R(Z)_\alpha$ (via $Z_\alpha^*\rho = Y_\alpha^*$) and taking the convex combination $(1-s)Z + s W = \delta X$ cancels the cross term $-2\kappa\operatorname{Re}\sum_\alpha \Tr(Y_\alpha^*(\delta_\alpha X - R(\delta X)_\alpha)) = 0$, proving $\mathcal{B}_{H_s}(\rho, X) \ge \kappa\,\mathcal{A}_{H_s}(\rho, X)$ for all $s \in (0, 1)$. Integral representation of Kubo--Ando means \cite{KuboAndo1980} yields $\GE_\Lambda^{\cb}(\kappa, \infty)$ for all symmetric $\Lambda$, and $\CMLSI(\mathcal{L}_A) \ge 2\kappa$ follows from \cite{WirthZhang2021,MunchWirthZhang2024}.
+\end{proof}
+
+\section{Full \texorpdfstring{$\PGL_{r+1}(\R)$}{PGL(r+1,R)} Projective Invariance and Rank-2 Interpolant Shift}\label{sec:proj}
+
+In \cite{ErikssonC11}, strict positivity $\kappa_{\BE}^{\cb}(\mathcal{L}_V) > 0$ was shown to be invariant under invertible affine maps $\Aff(r, \R)$. We now prove that positivity is in fact invariant under the \emph{full real projective group} $\PGL_{r+1}(\R)$, with an explicit closed-form rank-$2$ transformation of the vertex quadratic interpolants.
+
+\begin{theorem}[$\PGL_{r+1}(\R)$ Projective Invariance and Explicit Rank-$2$ Interpolant Shift]\label{thm:proj_inv}
+Let $V = \{v_1, \dots, v_d\} \subset \R^r \subset \PP^r_{\R}$ ($d \ge 2$ distinct, $\affdim(V) = r$) and let $\Phi \in \PGL_{r+1}(\R)$ be any real projective transformation whose polar hyperplane $\Phi^{-1}(H_\infty)$ is disjoint from $V$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textbf{Projective invariance of strict positivity:}
+\begin{equation}\label{eq:pgl_inv}
+\kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{\Phi(V)}\bigr) > 0 \iff \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_V\bigr) > 0.
+\end{equation}
+\item \textbf{Explicit rank-$2$ interpolant shift:} If $v_1 = 0$ and $\Phi_c(x) := \frac{x}{1 + c^T x}$ ($c \in \R^r$, $1 + c^T v_j \neq 0$ for all $j$), then for every $e \in \R^r$, a symmetric matrix $S \in \Sym^2(\R^r)$ interpolates $\langle e, \cdot\rangle$ on $V$ at $v_1 = 0$ if and only if
+\begin{equation}\label{eq:rank2_shift}
+\widetilde{S}(e) := S + \frac{1}{2}\bigl(c e^T + e c^T\bigr) \in \Sym^2(\R^r)
+\end{equation}
+interpolates $\langle e, \cdot\rangle$ on $\Phi_c(V)$ at $\widetilde{v}_1 = 0$.
+\item \textbf{Projective hypercubes $\Phi_c(Q_r)$:} For every $r \ge 1$ and every $c \in \R^r$ with $1 + c^T \sigma \neq 0$ for all $\sigma \in \{0, 1\}^r$, the $2^r$-point projective hypercube (frustum) $\Phi_c(Q_r) \subset \R^r$ satisfies $\kappa_{\BE}^{\cb}(\mathcal{L}_{\Phi_c(Q_r)}) > 0$, with defining quadrics $Q_\alpha(y) = y_\alpha^2 + (c^T y - 1)y_\alpha = 0$ ($\alpha = 1, \dots, r$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(ii)} Let $\widetilde{v}_j := \Phi_c(v_j) = v_j / d_j$ where $d_j := 1 + c^T v_j \neq 0$ (so $d_j - 1 = c^T v_j$). For any $S \in \Sym^2(\R^r)$ and $\widetilde{S} = S + \frac{1}{2}(c e^T + e c^T)$, direct evaluation gives
+\[
+\langle \widetilde{v}_j, \widetilde{S} \widetilde{v}_j\rangle
+= \frac{\langle v_j, S v_j\rangle + (c^T v_j)(e^T v_j)}{d_j^2}
+= \frac{\langle v_j, S v_j\rangle + (d_j - 1)\langle e, v_j\rangle}{d_j^2}.
+\]
+By the cleared-denominator identity $q + (d_j - 1)\ell = d_j \ell \iff q = \ell$ (Lean Theorem~\texttt{projective\_\allowbreak rank2\_\allowbreak shift\_\allowbreak identity}), $\langle \widetilde{v}_j, \widetilde{S} \widetilde{v}_j\rangle = \langle e, v_j\rangle / d_j = \langle e, \widetilde{v}_j\rangle$ holds for all $j$ if and only if $\langle v_j, S v_j\rangle = \langle e, v_j\rangle$ holds for all $j$.
+
+\textbf{(i)} Every $\Phi \in \PGL_{r+1}(\R)$ with $V \cap \Phi^{-1}(H_\infty) = \emptyset$ takes the form $\Phi(x) = (A x + b)/(c^T x + \delta)$ on $\R^r \setminus \Phi^{-1}(H_\infty)$ with $\det\!\begin{psmallmatrix} A & b \\ c^T & \delta\end{psmallmatrix} \neq 0$. Fix any vertex $v_i \in V$. Composing on the right by the translation $x \mapsto x + v_i$ and on the left by the invertible affine map sending $\Phi(v_i) \mapsto 0$ with Jacobian $I_r$ at $0$ (both of which preserve $\kappa^{(i)} > 0$ by $\Aff(r,\R)$-invariance of \eqref{eq:dual_var}), we reduce $\Phi$ at vertex $v_i$ to a pure perspective map $\Phi_{\tilde{c}}(x) = x/(1 + \tilde{c}^T x)$ fixing $0$ with $1 + \tilde{c}^T(v_j - v_i) \neq 0$ for all $j$. By (ii), $\kappa^{(i)}(V) > 0 \iff \kappa^{(i)}(\Phi(V)) > 0$. Taking the minimum over all $i = 1, \dots, d$ proves \eqref{eq:pgl_inv}.
+
+\textbf{(iii)} Since $\kappa_{\BE}^{\cb}(\mathcal{L}_{Q_r}) = 1 > 0$, (i) gives $\kappa_{\BE}^{\cb}(\mathcal{L}_{\Phi_c(Q_r)}) > 0$. Setting $y = \sigma/(1 + c^T \sigma)$ gives $1 - c^T y = (1 + c^T \sigma)^{-1}$, so $Q_\alpha(y) = y_\alpha^2 - (1 - c^T y)y_\alpha = (\sigma_\alpha^2 - \sigma_\alpha)/(1 + c^T \sigma)^2 = 0$ identically on all $2^r$ vertices (matching Lean Theorem~\texttt{projective\_quadric\_homogenization} and zero-float \texttt{cert\_1} for $r = 2, 3, 4$).
+\end{proof}
+
+\section{Cayley--Bacharach Moduli and Universal Jacobian--Hessian Curvature Law}\label{sec:cb}
+
+Theorem~\ref{thm:proj_inv}(iii) already demonstrates that extremal $2^r$-point positive-curvature configurations need not be affine parallelepipeds $M(Q_r)$: any projective hypercube $\Phi_c(Q_r)$ ($c \neq 0$) survives at $|V| = 2^r$. We now go much further, characterizing transversal complete intersections of $r$ quadrics in $\R^r$, deriving their exact closed-form curvature law, and proving that even \emph{projective}-hypercube rigidity fails in every dimension $r \ge 3$ across an expanding algebraic moduli space.
+
+\begin{theorem}[Cayley--Bacharach Classification, Moduli Explosion, and Universal Jacobian--Hessian Law]\label{thm:cb_moduli}
+Let $r \ge 1$ and let $V = \{v_1, \dots, v_{2^r}\} \subset \R^r$ consist of $2^r$ distinct points ($\affdim(V) = r$).
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textbf{Sufficiency and Universal Jacobian--Hessian Curvature Law:} Suppose $V = \{Q_1 = \dots = Q_r = 0\} \subset \R^r$ is the real affine transversal complete intersection of $r$ real quadrics $Q_\alpha(x) = \frac{1}{2} x^T H_\alpha x + c_\alpha^T x + d_\alpha$ ($H_\alpha \in \Sym^2(\R^r)$), meaning all $2^r$ complex projective solutions of the homogenized system $\{F_1 = \dots = F_r = 0\} \subset \PP^r_{\C}$ are real, finite, and simple ($J_i := DQ(v_i) \in \GL_r(\R)$ for every $i = 1, \dots, 2^r$). Then $\kappa_{\BE}^{\cb}(\mathcal{L}_V) > 0$, the homogeneous ideal $I(V) \subset \C[x_0, \dots, x_r]$ has $\dim I(V)_2 = r$, every vertex $v_i \in V$ has the unique quadratic interpolant
+\begin{equation}\label{eq:cb_unique_S}
+S^{(i)}(e) = -\frac{1}{2}\sum_{\alpha=1}^r \bigl(J_i^{-T} e\bigr)_\alpha H_\alpha \qquad (e \in \R^r),
+\end{equation}
+and the exact Bakry--\'Emery curvature equals
+\begin{equation}\label{eq:jh_law}
+\kappa_{\BE}^{\sa}(\mathcal{L}_V) = \kappa_{\BE}^{\PPT}(\mathcal{L}_V) = \kappa_{\BE}^{\cb}(\mathcal{L}_V) = \min_{1 \le i \le 2^r} \frac{4}{\lambda_{\max}\!\bigl(J_i^{-1} \mathcal{H} J_i^{-T}\bigr)} = \min_{1 \le i \le 2^r} 4\,\lambda_{\min}\!\bigl(J_i^T \mathcal{H}^{-1} J_i\bigr),
+\end{equation}
+where $\mathcal{H} \in \Sym^2(\R^r)$ is the positive-definite Hessian Gram matrix $\mathcal{H}_{\alpha\beta} := \Tr(H_\alpha H_\beta)$.
+\item \textbf{Converse characterization:} Conversely, if $|V| = 2^r$, $\kappa_{\BE}^{\cb}(\mathcal{L}_V) > 0$, and the $r$ homogenized interpolating quadrics $\{F_1 = \dots = F_r = 0\} \subset \PP^r_{\C}$ at some vertex $v_1 \in V$ intersect in dimension zero (which holds unconditionally for $r \in \{1, 2\}$), then $V$ is necessarily a real affine transversal complete intersection of $r$ quadrics, and \eqref{eq:jh_law} holds identically.
+\item \textbf{Exact closed-form law for arbitrary general-position quadrilaterals ($r = 2$):} Every $4$-point configuration in $\R^2$ with no three collinear is $\Aff(2,\R)$-equivalent to $V_{a,b} = \{(0,0), (1,0), (0,1), (a,b)\}$ ($a \neq 0$, $b \neq 0$, $a + b \neq 1$), cut out transversally by
+\begin{equation}\label{eq:quad_Q12}
+Q_1(x,y) = b x(x - 1) - (a - 1) x y, \qquad Q_2(x,y) = a y(y - 1) - (b - 1) x y,
+\end{equation}
+with $\mathcal{H} = \begin{pmatrix} 4b^2 + 2(a-1)^2 & 2(a-1)(b-1) \\ 2(a-1)(b-1) & 4a^2 + 2(b-1)^2 \end{pmatrix}$ and Jacobian determinants $\{ab, -b(a+b-1), -a(a+b-1), ab(a+b-1)\}$, determining $\kappa_{\BE}^{\cb}(\mathcal{L}_{V_{a,b}})$ via \eqref{eq:jh_law}.
+\item \textbf{Moduli explosion and refutation of projective-hypercube rigidity ($r \ge 3$):} The space of $r$-dimensional pencils of quadrics in $\PP^r_{\R}$ has dimension $\dim\Gr\bigl(r, \binom{r+2}{2}\bigr) = r\bigl(\binom{r+2}{2} - r\bigr)$, which strictly exceeds $\dim\PGL_{r+1} = (r+1)^2 - 1$ for \emph{every} $r \ge 3$ (yielding $+6$ projective moduli in $r = 3$ and $+20$ in $r = 4$). In particular, the Galois-rational $8$-tuple
+\begin{equation}\label{eq:galois_cb}
+\begin{aligned}
+V_{\mathrm{CB}} = \Bigl\{&(0,0,0), (1,0,0), (0,1,0), (0,0,1), \\
+&(1,1,1), (2,1,-1), (-1,2,3), \bigl(\tfrac{3213}{3629}, \tfrac{119}{3629}, \tfrac{756}{3629}\bigr)\Bigr\} \subset \Q^3
+\end{aligned}
+\end{equation}
+is a transversal complete intersection of $3$ rational quadrics with all $\binom{8}{4} = 70$ coplanarity determinants nonzero (hence not even projectively equivalent to $Q_3$) and strictly positive exact curvature $\frac{221}{64000} \le \kappa_{\BE}^{\cb}(\mathcal{L}_{V_{\mathrm{CB}}}) \le \frac{443}{128000}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} For any vertex $v_i \in V$ and any $v_j \in V$, exact Taylor expansion of the quadratic $Q_\alpha$ around $v_i$ gives
+\[
+0 = Q_\alpha(v_j) - Q_\alpha(v_i) = \nabla Q_\alpha(v_i)^T (v_j - v_i) + \frac{1}{2}(v_j - v_i)^T H_\alpha (v_j - v_i).
+\]
+Because $J_i = DQ(v_i)$ has rows $\nabla Q_\alpha(v_i)^T$ and is invertible, for any unit $e \in \R^r$ setting $\lambda := J_i^{-T} e$ gives $\langle e, v_j - v_i\rangle = \sum_{\alpha=1}^r \lambda_\alpha \nabla Q_\alpha(v_i)^T(v_j - v_i) = \langle v_j - v_i, S^{(i)}(e)(v_j - v_i)\rangle$ with $S^{(i)}(e) = -\frac{1}{2}\sum_\alpha (J_i^{-T} e)_\alpha H_\alpha$. Thus $\kappa^{(i)}(V) > 0$ at every $v_i \in V$.
+
+To prove uniqueness of $S^{(i)}(e)$ in $\Sym^2(\R^r)$, note that the $r$ homogenized quadrics $F_1, \dots, F_r \in \C[x_0, \dots, x_r]_2$ cut out the reduced $0$-dimensional scheme $V \subset \PP^r_{\C}$ of degree $2^r$, so $(F_1, \dots, F_r)$ is a regular sequence generating the saturated homogeneous ideal $I(V)$ (since $\PP^r_{\C}$ is Cohen--Macaulay and the zero locus is reduced of codimension $r$; see \cite[Cor.~17.5 \& Ch.~18]{Eisenbud1995} or \cite[Ch.~5]{GriffithsHarris1978}). The Koszul resolution of $I(V) = (F_1, \dots, F_r)$ immediately forces $\dim I(V)_2 = r$, so $I(V)_2 = \spanop\{F_1, \dots, F_r\}$ (and in particular $H_1, \dots, H_r$ are linearly independent, making $\mathcal{H} \succ 0$: if $\sum_\alpha \mu_\alpha H_\alpha = 0$ with $\mu \neq 0$, then $\sum_\alpha \mu_\alpha Q_\alpha$ would be a nonzero affine-linear form vanishing on $V$, contradicting $\affdim(V) = r$). Now if $S' \in \Sym^2(\R^r)$ also interpolates $e$ on $V$ at $v_i$, then $\Delta S := S' - S^{(i)}(e)$ defines a homogeneous quadratic $q(x - v_i) = \langle x - v_i, \Delta S(x - v_i)\rangle$ vanishing on all of $V$. Homogenizing places $q \in I(V)_2 = \spanop\{F_1, \dots, F_r\}$, so $q(x - v_i) = \sum_\alpha \gamma_\alpha Q_\alpha(x)$. Comparing linear terms at $v_i$ yields $0 = J_i^T \gamma$, hence $\gamma = 0$ since $J_i \in \GL_r(\R)$, proving $\Delta S = 0$.
+
+Computing $\|S^{(i)}(e)\|_{\HS}^2$ from \eqref{eq:cb_unique_S} gives
+\[
+\|S^{(i)}(e)\|_{\HS}^2 = \frac{1}{4}\sum_{\alpha,\beta=1}^r (J_i^{-T} e)_\alpha (J_i^{-T} e)_\beta \Tr(H_\alpha H_\beta) = \frac{1}{4} e^T J_i^{-1} \mathcal{H} J_i^{-T} e.
+\]
+Maximizing over $\|e\| = 1$ in \eqref{eq:dual_var} yields $\kappa^{(i)}(V) = 4 / \lambda_{\max}(J_i^{-1}\mathcal{H}J_i^{-T}) = 4\lambda_{\min}(J_i^T \mathcal{H}^{-1} J_i)$, proving \eqref{eq:jh_law}.
+
+\textbf{(ii)} If $\dim Z = 0$ where $Z = \{F_1 = \dots = F_r = 0\} \subset \PP^r_{\C}$, B\'ezout's theorem \cite[Ch.~I, Thm.~7.7]{Hartshorne1977} gives $\sum_{p \in Z} i_p(F_1, \dots, F_r) = 2^r$. Since $V \subseteq Z$ has $|V| = 2^r$ distinct finite real points and each intersection multiplicity satisfies $i_p \ge 1$, necessarily $Z = V$ and $i_v = 1$ at every $v \in V$, which is equivalent to $DQ(v) \in \GL_r(\R)$ at every $v \in V$. For $r = 1$ ($d = 2$) this is trivial; for $r = 2$ ($d = 4$), if two linearly independent conics $F_1, F_2$ shared a line $L$, then $V \setminus \{v_1\} \subset L$ would force $|V \cap L| = 3$, contradicting no three collinear ($\kappa_{\BE}^{\cb} > 0$). Thus $\dim Z = 0$ unconditionally for $r \in \{1, 2\}$.
+
+\textbf{(iii)} Direct evaluation confirms $Q_1, Q_2$ in \eqref{eq:quad_Q12} vanish on $V_{a,b}$, with Hessians $H_1 = \begin{psmallmatrix} 2b & -(a-1) \\ -(a-1) & 0\end{psmallmatrix}$, $H_2 = \begin{psmallmatrix} 0 & -(b-1) \\ -(b-1) & 2a\end{psmallmatrix}$ and the stated $\mathcal{H}$ and Jacobian determinants (Lean Theorems~\texttt{quadrilateral\_\allowbreak quadrics\_\allowbreak and\_\allowbreak jacobians} and \texttt{quadrilateral\_\allowbreak hessian\_\allowbreak gram}), all nonzero iff $a \neq 0, b \neq 0, a+b \neq 1$.
+
+\textbf{(iv)} The inequality $r\bigl(\binom{r+2}{2} - r\bigr) > (r+1)^2 - 1$ holds for all $r \ge 3$ by induction (Lean Theorem~\texttt{cayley\_\allowbreak bacharach\_\allowbreak moduli\_\allowbreak dimensions}), and the open locus of real transversal complete intersections of $r$ quadrics in $\Gr(r, \binom{r+2}{2})$ is nonempty (containing small perturbations of $\{x_\alpha^2 - 1 = 0\}_{\alpha=1}^r$, where all $2^r$ roots are simple and survive by the implicit function theorem). For $V_{\mathrm{CB}}$ in \eqref{eq:galois_cb}, the first $7$ integer points cut out a $3$-dimensional rational pencil of quadrics $Q_1, Q_2, Q_3 \in \Q[x, y, z]$ whose unique eighth Cayley--Bacharach intersection point is necessarily $\Q$-rational (fixed by $\operatorname{Gal}(\overline{\Q}/\Q)$) and equals $(\frac{3213}{3629}, \frac{119}{3629}, \frac{756}{3629})$. Zero-float \texttt{cert\_2} certifies all $70$ $4 \times 4$ coplanarity determinants are nonzero (whereas every $2$-face of $\Phi(Q_3)$ is coplanar, preserved by $\PGL_4(\R)$), all $8$ Jacobians are invertible, and both the Gram law and \eqref{eq:jh_law} agree on $\frac{221}{64000} \le \kappa_{\BE}^{\cb}(\mathcal{L}_{V_{\mathrm{CB}}}) \le \frac{443}{128000}$.
+\end{proof}
+
+\begin{remark}[Specialization to Parallelepipeds and Excess Intersections in $r = 3$]
+For an affine parallelepiped $M(Q_r)$ ($B = M^{-1}$), $Q_\alpha(x) = (b_\alpha^T x)(b_\alpha^T x - 1)$ has $H_\alpha = 2 b_\alpha b_\alpha^T$, $\mathcal{H} = 4(G_B \circ G_B)$, and $J_\sigma^{-1} = -M_\sigma$, so \eqref{eq:jh_law} immediately recovers $\kappa_{\BE}^{\cb}(\mathcal{L}_{M(Q_r)}) = \min_\sigma \lambda_{\max}(M_\sigma(G_B\circ G_B)M_\sigma^T)^{-1}$ from \cite[Thm.~4.1(iv)]{ErikssonC11} as a special case. Note also that in $r = 3$, any excess $1$-dimensional component $C \subset \{F_1 = F_2 = F_3 = 0\}$ of degree $1, 2,$ or $3$ in $Y = \{F_1 = F_2 = 0\}$ drops the residual point count strictly below $8$ (to at most $6$); whether excess components always force $|V| < 2^r$ in $r \ge 4$ is left as Open Problem~2.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_projective_cb_moduli.pdf}
+\caption{\textbf{(a)} Exact Jacobian--Hessian Bakry--\'Emery curvature $\kappa_{\BE}^{\cb}(a, b)$ across general-position quadrilaterals $\{(0,0),(1,0),(0,1),(a,b)\}$, showing the three collinear zero-curvature walls ($a=0, b=0, a+b=1$), the \emph{only three isolated points} $\{(1,1), (-1,1), (1,-1)\}$ (green stars, parallelograms) where a two-sided linear operator SOS is feasible, and certified obstructed non-parallelograms (trapezoid $(2,1)$, kite $(\frac{3}{2},\frac{3}{2})$, concave dart $(-1,-1)$). \textbf{(b)} Algebraic moduli dimension $\dim\Gr(r, \binom{r+2}{2})$ versus $\dim\PGL_{r+1}$ and $\dim\Aff(r)$, illustrating the expanding moduli space of non-projective-hypercube Cayley--Bacharach complete intersections for all $r \ge 3$ ($+6$ in $r=3$, $+20$ in $r=4$).}
+\label{fig:cb_moduli}
+\end{figure}
+
+\section{Exact No-Go Rigidity of Two-Sided Linear Operator SOS}\label{sec:nogo}
+
+Although adversarial numerical audits of the nonlinear weighted harmonic-mean ratio $\mathcal{B}_{H_s}/\mathcal{A}_{H_s}$ show zero violations of $\kappa_{\CM,H_s}^{\cb} \ge \kappa_{\BE}^{\cb}$ on non-parallelogram quadrilaterals and curved Cayley--Bacharach $8$-tuples, we now prove that \emph{every} linear edge-multiplier operator SOS factorization \eqref{eq:two_sided_sos} hits a rigid affine-parallelepiped barrier.
+
+\begin{theorem}[Involution Rigidity and Parallelogram-Face No-Go Theorem]\label{thm:sos_rigidity}
+Let $V \subset \R^r$ consist of distinct points with $\affdim(V) = r$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textbf{Canonical involution rigidity for $2^r$-point complete intersections ($r \ge 1$):} Let $V = \{Q_1 = \dots = Q_r = 0\} \subset \R^r$ be any $2^r$-point real affine transversal complete intersection of $r$ quadrics with Jacobians $J_i = DQ(v_i)$, and let $T^{(i)}$ be the canonical symmetric interpolant tensor $(T^{(i)})^* e = S^{(i)}(e)$ from \eqref{eq:cb_unique_S}. Then the left and right edge matrices satisfy identically
+\begin{equation}\label{eq:jac_diff_edge}
+L_{ij}^{\mathrm{left}} = \frac{1}{2}\bigl(I_r - J_i^{-1} J_j\bigr), \qquad
+L_{ij}^{\mathrm{right}} = \frac{1}{2}\bigl(I_r - J_j^{-1} J_i\bigr), \qquad
+J_i L_{ij}^{\mathrm{left}} = \frac{1}{2}(J_i - J_j) = -J_j L_{ij}^{\mathrm{right}}.
+\end{equation}
+Consequently, canonical edge symmetry $L_{ij}^{\mathrm{left}} = L_{ij}^{\mathrm{right}}$ holds for all $i, j$ \emph{if and only if} $(J_i^{-1} J_j)^2 = I_r$ for all $i, j$ \emph{if and only if} $V = M(Q_r) + t$ is an affine parallelepiped.
+\item \textbf{Exact parallelogram-only obstruction for arbitrary two-sided linear SOS ($r = 2$):} On any general-position quadrilateral $V_{a,b} = \{(0,0), (1,0), (0,1), (a,b)\} \subset \R^2$ ($a \neq 0, b \neq 0, a+b \neq 1$), the general two-sided linear operator SOS system \eqref{eq:two_sided_sos}---allowing arbitrary \emph{non-symmetric} tensors $T_{\mathrm{left}}^{(i)} \neq T_{\mathrm{right}}^{(j)}$ and $L_{ij} \neq L_{ji}$---admits a solution \emph{if and only if}
+\begin{equation}\label{eq:para_three}
+(a, b) \in \bigl\{(1, 1),\; (-1, 1),\; (1, -1)\bigr\},
+\end{equation}
+i.e., if and only if $V_{a,b}$ is a parallelogram $M(Q_2)$.
+\item \textbf{Universal parallelogram-face rigidity in every dimension ($r \ge 2$):} If any finite point configuration $V \subset \R^r$ ($r \ge 2$) admits a two-sided linear operator SOS \eqref{eq:two_sided_sos}, then \emph{every four coplanar points of $V$ must form a parallelogram}. In particular, no projective hypercube $\Phi_c(Q_r)$ with $c \neq 0$ (whose $2$-faces include non-parallelogram quadrilaterals) admits any two-sided linear operator SOS.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} Since $Q_\alpha$ is quadratic, $\nabla Q_\alpha(v_i) - \nabla Q_\alpha(v_j) = H_\alpha(v_i - v_j)$, so the $r \times r$ matrix whose $\alpha$-th row is $(v_i - v_j)^T H_\alpha$ equals $J_i - J_j$. From \eqref{eq:cb_unique_S}, for any $e \in \R^r$ and $u := v_i - v_j$:
+\[
+\bigl(L_{ij}^{\mathrm{left}}\bigr)^T e = -S^{(i)}(e) u = \frac{1}{2}\sum_{\alpha=1}^r (J_i^{-T} e)_\alpha H_\alpha u = \frac{1}{2}(J_i - J_j)^T J_i^{-T} e,
+\]
+giving $L_{ij}^{\mathrm{left}} = \frac{1}{2} J_i^{-1}(J_i - J_j) = \frac{1}{2}(I_r - J_i^{-1}J_j)$, and symmetrically $L_{ij}^{\mathrm{right}} = -\frac{1}{2}J_j^{-1}(J_i - J_j) = \frac{1}{2}(I_r - J_j^{-1}J_i)$, proving \eqref{eq:jac_diff_edge}.
+
+Clearly $L_{ij}^{\mathrm{left}} = L_{ij}^{\mathrm{right}} \iff J_i^{-1} J_j = J_j^{-1} J_i \iff (J_i^{-1} J_j)^2 = I_r$ (matching Lean Theorem~\texttt{canonical\_edge\_involution\_iff}). Suppose $(J_i^{-1} J_j)^2 = I_r$ for all $i, j$, and set $R_i := J_1^{-1} J_i$ ($R_1 = I_r$). Then every $R_i$ is an involution ($R_i^2 = I_r$) and for all $i, j$, $(R_i R_j)^2 = (R_i^{-1} R_j)^2 = (J_i^{-1} J_j)^2 = I_r \implies R_i R_j = R_j^{-1} R_i^{-1} = R_j R_i$. A finite family of pairwise commuting involutions in $\GL_r(\R)$ is simultaneously diagonalizable over $\R$: there exists $P \in \GL_r(\R)$ such that $P^{-1} R_i P = D_i = \diag(\varepsilon_{i,1}, \dots, \varepsilon_{i,r})$ with $\varepsilon_{i,\alpha} \in \{\pm 1\}$ ($D_1 = I_r$). On the other hand, edge reproduction $L_{ij}^{\mathrm{left}}(v_i - v_j) = v_i - v_j$ rearranges via \eqref{eq:jac_diff_edge} to
+\[
+J_i^{-1} J_j(v_i - v_j) = -(v_i - v_j) \qquad \forall\, i \neq j.
+\]
+Since $v_i \neq v_j$, $J_i^{-1} J_j \neq I_r$, so $D_i \neq D_j$ for all $i \neq j$; because $|V| = 2^r = |\{\pm 1\}^r|$, $i \mapsto D_i$ is a bijection onto $\{\pm 1\}^r$. Changing coordinates to $y_i := P^{-1}(v_i - v_1)$ ($y_1 = 0$), the $\alpha$-th coordinate of $D_i D_j(y_i - y_j) = -(y_i - y_j)$ reads $\varepsilon_{i,\alpha}\varepsilon_{j,\alpha}(y_{i,\alpha} - y_{j,\alpha}) = -(y_{i,\alpha} - y_{j,\alpha})$, forcing $y_{i,\alpha} = y_{j,\alpha}$ whenever $\varepsilon_{i,\alpha} = \varepsilon_{j,\alpha}$ (Lean Theorem~\texttt{involution\_sign\_collapse}). Hence $y_{i,\alpha}$ depends solely on the bit $\varepsilon_{i,\alpha} \in \{+1, -1\}$, taking values $\{0, a_\alpha\}$ ($a_\alpha \neq 0$ since $\affdim(V) = r$). Thus $V = v_1 + P\,\diag(a_1, \dots, a_r) Q_r$ is an affine parallelepiped. The converse for $M(Q_r)$ is immediate since $J_\sigma = -D_\sigma B$ satisfies $J_\sigma^{-1} J_{\sigma'} = M D_\sigma D_{\sigma'} B$.
+
+\textbf{(ii)} For $V_{a,b} \subset \R^2$, the linear system \eqref{eq:two_sided_sos} decouples identically across the two output coordinates $p \in \{0, 1\}$, yielding for each $p$ a $36 \times 32$ linear system $A(a, b) \xi^{(p)} = b^{(p)}(a, b)$ in the $32$ entries of $(T_{\mathrm{left}}^{(i)})_{p;\cdot,\cdot}$ and $(T_{\mathrm{right}}^{(j)})_{p;\cdot,\cdot}$ ($i, j \in \{0,1,2,3\}$). Symbolic exact RREF over $\Q(a, b)$ exhibits five linearly independent left-nullspace vectors $c_0, \dots, c_4 \in \ker(A(a, b)^T)$, whose pairings $c_k^T b^{(p)}(a, b) = 0$ produce the four cleared-denominator polynomial obstructions:
+\[
+a(a-1)(a+1) = 0, \quad b(b-1)(b+1) = 0, \quad a(a-1)(a+3b-2) = 0, \quad b(b-1)(3a+b-2) = 0.
+\]
+Since $a \neq 0$ and $b \neq 0$, the first two force $(a, b) \in \{\pm 1\}^2$, while at $(-1, -1)$ the third evaluates to $(-1)(-2)(-6) = -12 \neq 0$ (Lean Theorem~\texttt{two\_sided\_sos\_parallelogram\_only}, verified independently over $\Q$ on concrete non-parallelograms in \texttt{cert\_3}). The remaining three points $(1,1)$, $(-1,1)$, and $(1,-1)$ are precisely the three parallelogram configurations of $\{(0,0), (1,0), (0,1), (a,b)\}$, all of which satisfy \eqref{eq:two_sided_sos} via $M(Q_2)$.
+
+\textbf{(iii)} Let $V' = \{v_{i_1}, v_{i_2}, v_{i_3}, v_{i_4}\} \subseteq V \cap H$ be any four coplanar points lying in an affine $2$-plane $H = v_{i_1} + W_H$ ($\dim W_H = 2$), and let $\Pi_H : \R^r \to W_H$ be orthogonal projection onto $W_H$. Restricting the bilinear inputs of $T_{\mathrm{left}}^{(i)}, T_{\mathrm{right}}^{(j)}$ ($i, j \in \{i_1, i_2, i_3, i_4\}$) to $W_H \times W_H$ and composing their outputs with $\Pi_H$ produces restricted tensors $\widetilde{T}_{\mathrm{left}}^{(i)}, \widetilde{T}_{\mathrm{right}}^{(j)} : W_H \otimes W_H \to W_H$ whose edge matrices $\widetilde{L}_{ij} := \Pi_H L_{ij}|_{W_H}$ satisfy $\widetilde{L}_{ij}(v_i - v_j) = \Pi_H(v_i - v_j) = v_i - v_j$ and $\widetilde{L}_{ij} = -\widetilde{T}_{\mathrm{left}}^{(i)}\cdot(v_i - v_j) = +\widetilde{T}_{\mathrm{right}}^{(j)}\cdot(v_i - v_j)$ identically on $V' \subset W_H \cong \R^2$. By (ii), $V'$ must be a parallelogram. For $\Phi_c(Q_r)$ with $c \neq 0$, choose $\alpha$ with $c_\alpha \neq 0$ and any $\beta \neq \alpha$; the $2$-face spanned by $\{0, e_\alpha, e_\beta, e_\alpha + e_\beta\}$ maps under $\Phi_c$ to four coplanar points in $\R^r$ whose fourth vertex $(a, b) = \bigl(\frac{1+c_\alpha}{1+c_\alpha+c_\beta}, \frac{1+c_\beta}{1+c_\alpha+c_\beta}\bigr)$ has $a + b = \frac{2+c_\alpha+c_\beta}{1+c_\alpha+c_\beta} \neq 2$ (and $a, b > 0$ when $1+c^T\sigma > 0$, or generally $(a,b) \notin \{(1,1),(-1,1),(1,-1)\}$ since $c_\alpha \neq 0 \implies b \neq 1$ or $a \neq 1$), which is never a parallelogram!
+\end{proof}
+
+\section{Hereditary Subset Lifting, Unified \texorpdfstring{$K_d$}{Kd} SOS, and All-Simplex Kubo--Ando Bounds}\label{sec:simplex}
+
+Turning to the positive side of Open Problem~1, we now show that edge-symmetric operator SOS certificates are hereditary under arbitrary subsets, unify all regular simplices $K_d$ ($d \ge 2$) under an explicit one-line edge-symmetric operator, and establish strictly positive universal Kubo--Ando curvature and $\CMLSI$ for \emph{every} non-degenerate simplex in every dimension $r \ge 1$.
+
+\begin{theorem}[Hereditary Subset Lifting, Unified $K_d$ SOS, and Universal Simplex Bounds]\label{thm:simplex_sos}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \textbf{Hereditary subset Kubo--Ando lifting:} If $V \subset \R^r$ admits a two-sided (or edge-symmetric) linear operator SOS \eqref{eq:two_sided_sos}--\eqref{eq:two_sided_psd} with constant $\kappa > 0$, then \emph{every} subset $V' \subseteq V$ ($|V'| \ge 2$) inherits the exact same SOS certificate (by principal submatrices of \eqref{eq:two_sided_psd}), hence satisfies $\GE_\Lambda^{\cb}(\kappa, \infty)$ for every symmetric Kubo--Ando mean $\Lambda$ and $\CMLSI(\mathcal{L}_{V'}) \ge 2\kappa$.
+\item \textbf{Exact universal Kubo--Ando curvature for all right triangles and orthogonal-corner simplices:} For any $r \ge 1$ and $L_1, \dots, L_r > 0$, the orthogonal-corner simplex $T_{\perp} := \{0, L_1 e_1, \dots, L_r e_r\} \subset \R^r$ (in particular every right triangle with legs $L_1, L_2$) satisfies $\GE_\Lambda^{\cb}(\min_\alpha L_\alpha^2, \infty)$ for every symmetric Kubo--Ando mean $\Lambda$, sharp $\CMLSI(\mathcal{L}_{T_\perp}) \ge 2\min_\alpha L_\alpha^2$, and exact equality $\kappa_{\CM,\Lambda}^{\cb}(\mathcal{L}_{T_\perp}) = \kappa_{\BE}^{\cb}(\mathcal{L}_{T_\perp}) = \min_\alpha L_\alpha^2$ (whenever $f(t)=\Lambda(1,t)$ is slowly varying at $0^+$).
+\item \textbf{Unified exact edge-symmetric SOS for all regular simplices $K_d$ ($d \ge 2$):} Embed $K_d$ as $\{e_1, \dots, e_d\} \subset \R^d$ ($L^2 = 2$, affine hull $W = \mathbf{1}^\perp$, orthogonal projector $P_W = I_d - \frac{1}{d} J_d$, edge projector $P_{ij} = \frac{1}{2}(e_i - e_j)(e_i - e_j)^T$). For every $d \ge 2$, the explicit edge-symmetric operator
+\begin{equation}\label{eq:kd_unified_L}
+L_{ij} := \frac{2}{d+2}\, P_{ij} + \frac{d}{d+2}\, P_W = L_{ji} \qquad (1 \le i \neq j \le d)
+\end{equation}
+reproduces $e_i - e_j$ identically and yields the exact SOS Gram matrix $M := \sum_{j,l \neq 1} (G^{(1)})^{-1}_{jl}\, L_{1j} L_{1l}$ on $W$ with precisely two nonzero eigenvalues:
+\begin{equation}\label{eq:kd_spectrum}
+\lambda_{\mathrm{rad}}(d) = \frac{d}{d+2} \quad (\text{mult.\ } 1), \qquad
+\lambda_\perp(d) = \frac{d^3 - d^2 + 4d - 1}{d(d+2)^2} \quad (\text{mult.\ } d - 2),
+\end{equation}
+satisfying $\lambda_{\mathrm{rad}}(d) - \lambda_\perp(d) = \frac{(3d-1)(d-1)}{d(d+2)^2} > 0$ for all $d \ge 2$. Hence \eqref{eq:kd_unified_L} directly certifies exact $\GE_\Lambda^{\cb}((\frac{1}{2}+\frac{1}{d})L^2, \infty)$ via Proposition~\ref{prop:prelim}(ii) for all $K_d$ ($d \ge 2$).
+\item \textbf{Strictly positive universal Kubo--Ando curvature and $\CMLSI$ for ALL non-degenerate simplices in $\R^r$:} For \emph{every} non-degenerate $(r+1)$-point simplex $T = \{v_0, v_1, \dots, v_r\} \subset \R^r$ ($r \ge 1$, including every acute, obtuse, and scalene triangle in $\R^2$ and every tetrahedron in $\R^3$), let $P_i$ ($0 \le i \le r$) be the $r+1$ corner affine parallelepipeds generated by $\{v_j - v_i\}_{j \neq i}$, and let $\kappa_{\mathrm{simp}}(T) > 0$ be the $\Aff(r,\R)$-transported edge-symmetric SOS constant from \eqref{eq:kd_unified_L} on $K_{r+1}$. Then for every symmetric Kubo--Ando mean $\Lambda$,
+\begin{equation}\label{eq:all_simplex_bound}
+\GE_\Lambda^{\cb}\!\bigl(\kappa_*(T), \infty\bigr), \quad \CMLSI(\mathcal{L}_T) \ge 2\kappa_*(T) > 0, \quad \kappa_*(T) := \max\!\Bigl(\kappa_{\mathrm{simp}}(T),\, \max_{0 \le i \le r} \kappa_{\BE}^{\cb}(\mathcal{L}_{P_i})\Bigr) > 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} For any subset $V' \subseteq V$, restricting \eqref{eq:two_sided_psd} to indices in $V'$ extracts principal submatrices of PSD matrices, which remain PSD, while $L_{ij}(v_i - v_j) = v_i - v_j$ holds for all $v_i \neq v_j \in V'$. Thus Proposition~\ref{prop:prelim}(ii) applies directly to $V'$ with the same $\kappa$.
+
+\textbf{(ii)} $T_\perp = \{0, L_1 e_1, \dots, L_r e_r\}$ is an $(r+1)$-vertex subset of the orthogonal box $B = \prod_{\alpha=1}^r [0, L_\alpha]$, which satisfies the edge-symmetric SOS \eqref{eq:two_sided_psd} with $\kappa = \min_\alpha L_\alpha^2$ (using diagonal binary edge projectors $L_{ij} = \sum_{\alpha : \sigma_{i,\alpha} \neq \sigma_{j,\alpha}} e_\alpha e_\alpha^T$; see \cite[Thm.~5.1(iii)]{ErikssonC11}). By (i), $\GE_\Lambda^{\cb}(\min_\alpha L_\alpha^2, \infty)$ holds for $T_\perp$; at vertex $0$, $G^{(0)} = \diag(0, L_1^2, \dots, L_r^2)$ has $\kappa^{(0)}(T_\perp) = \min_\alpha L_\alpha^2$, proving exact equality via Proposition~\ref{prop:prelim}(i).
+
+\textbf{(iii)} Clearly $L_{ij} = L_{ji} = L_{ij}^T$ and $L_{ij}(e_i - e_j) = (\frac{2}{d+2} + \frac{d}{d+2})(e_i - e_j) = e_i - e_j$ (Lean Theorem~\texttt{kd\_sos\_weights\_sum\_one}). By $S_d$-symmetry, fix vertex $1$ ($G^{(1)} = I_{d-1} + J_{d-1}$, $(G^{(1)})^{-1} = I_{d-1} - \frac{1}{d} J_{d-1}$ on $\{2, \dots, d\}$). Because $M = \sum_{j,l=2}^d (G^{(1)})^{-1}_{jl} L_{1j} L_{1l}$ commutes with $S_{d-1}$ permuting $\{2, \dots, d\}$ and annihilates $\mathbf{1}$, $W = \mathbf{1}^\perp$ decomposes into two $S_{d-1}$-irreducible eigenspaces: the radial line $\R w_{\mathrm{rad}}$ ($w_{\mathrm{rad}} := (d-1)e_1 - \sum_{j=2}^d e_j$) and the $(d-2)$-dimensional subspace $W_\perp := \{w \in \R^d : w_1 = 0, \sum_{j=2}^d w_j = 0\}$.
+
+Write $c := \frac{2}{d+2}$, $1 - c = \frac{d}{d+2}$, $P_{1j} = \frac{1}{2} u_j u_j^T$ ($u_j := e_1 - e_j$). Using $P_{1j} P_W = P_{1j}$ and $\sum_{j,l=2}^d (G^{(1)})^{-1}_{jl} = \frac{d-1}{d}$, $\sum_{l=2}^d (G^{(1)})^{-1}_{jl} = \frac{1}{d}$, we expand
+\[
+M = \frac{d-1}{d}(1-c)^2 P_W + \frac{2c(1-c)}{d}\sum_{j=2}^d P_{1j} + c^2\left(\sum_{j=2}^d P_{1j} - \frac{1}{d}\Bigl(\sum_{j=2}^d P_{1j}\Bigr)^2\right)
+\]
+(using $P_{1j}^2 = P_{1j}$ and $\sum_{j,l} P_{1j} P_{1l} = (\sum_j P_{1j})^2$). Let $S := \sum_{j=2}^d P_{1j}$. Direct evaluation gives:
+\begin{itemize}[nosep]
+\item On $w_{\mathrm{rad}}$: $u_j^T w_{\mathrm{rad}} = d$, so $S w_{\mathrm{rad}} = \frac{d}{2}\sum_{j=2}^d (e_1 - e_j) = \frac{d}{2} w_{\mathrm{rad}}$. Substituting $S = \frac{d}{2}$ yields
+\[
+\lambda_{\mathrm{rad}} = \frac{d-1}{d}(1-c)^2 + c(1-c) + c^2\left(\frac{d}{2} - \frac{d}{4}\right) = \frac{(d-1)d^2 + 2d^2 + d^2}{d(d+2)^2} = \frac{d(d+2)}{(d+2)^2} = \frac{d}{d+2}.
+\]
+\item On $w \in W_\perp$: $u_j^T w = -w_j$, so $S w = \frac{1}{2}\sum_{j=2}^d (-w_j)(e_1 - e_j) = \frac{1}{2} w$. Substituting $S = \frac{1}{2}$ yields
+\[
+\lambda_\perp = \frac{d-1}{d}(1-c)^2 + \frac{c(1-c)}{d} + c^2\left(\frac{1}{2} - \frac{1}{4d}\right) = \frac{d^2(d-1) + 2d + 2d - 1}{d(d+2)^2} = \frac{d^3 - d^2 + 4d - 1}{d(d+2)^2}.
+\]
+\end{itemize}
+The exact difference $\lambda_{\mathrm{rad}} - \lambda_\perp = \frac{(3d-1)(d-1)}{d(d+2)^2} > 0$ holds for all $d \ge 2$ (Lean Theorem~\texttt{kd\_sos\_\allowbreak eigenvalue\_\allowbreak gap\_\allowbreak all\_d}). Therefore $\lambda_{\max}(M) = \frac{d}{d+2} = (1 + \frac{2}{d})^{-1}$, so Schur complement certifies $\frac{d}{d+2}(G^{(1)} \otimes I_d) - [L_{1j}^T L_{1l}]_{j,l} \succeq 0$ (verified over $\Q$ in \texttt{cert\_4} for $d = 2, \dots, 6$), proving $\GE_\Lambda^{\cb}((\frac{1}{2}+\frac{1}{d})L^2, \infty)$ for all $K_d$.
+
+\textbf{(iv)} Every non-degenerate $(r+1)$-point simplex $T \subset \R^r$ is both (a) an $\Aff(r, \R)$-image of $K_{r+1}$, inheriting the strictly positive $\Aff(r, \R)$-transported edge-symmetric SOS constant $\kappa_{\mathrm{simp}}(T) > 0$ from (iii), and (b) an $(r+1)$-vertex subset of each corner affine parallelepiped $P_i$ ($0 \le i \le r$), inheriting $\kappa_{\BE}^{\cb}(\mathcal{L}_{P_i}) > 0$ by (i) and \cite[Thm.~5.1(iii)]{ErikssonC11}. Taking the maximum yields \eqref{eq:all_simplex_bound} (illustrated in Figure~\ref{fig:simplex_sos}(b) and certified over $\Q$ for obtuse $(5,5,8)$ triangle $\kappa_{\CM,\Lambda}^{\cb} \ge \frac{5663}{512}$ and general $3$D tetrahedron $\kappa_{\CM,\Lambda}^{\cb} \ge \frac{14449}{4096}$ in \texttt{cert\_5}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_unified_simplex_sos.pdf}
+\caption{\textbf{(a)} Exact spectrum of the unified $K_d$ edge-symmetric SOS matrix $M$ ($L_{ij} = \frac{2}{d+2}P_{ij} + \frac{d}{d+2}P_W$): radial maximum $\lambda_{\mathrm{rad}}(d) = \frac{d}{d+2}$ strictly dominates the $(d-2)$-fold orthogonal eigenvalue $\lambda_\perp(d) = \frac{d^3-d^2+4d-1}{d(d+2)^2}$ for all $d \ge 2$, certifying exact $\GE_\Lambda^{\cb}((\frac{1}{2}+\frac{1}{d})L^2, \infty)$ without Weyl-clock averaging. \textbf{(b)} Universal strictly positive Kubo--Ando bounds on all isosceles triangles $(1,1,c)$: $\Aff(2)$-transported $K_3$ SOS $\kappa_{\mathrm{simp}}$ (sharp $\frac{5}{6}$ at equilateral $c=1$, beating rhombus embedding $\frac{3}{10}$ by $\frac{25}{9}\times$) and hereditary corner-parallelogram bound $\kappa_{\mathrm{para}}$ (sharp $1$ at right angle $c=\sqrt{2}$).}
+\label{fig:simplex_sos}
+\end{figure}
+
+\section{Discussion and Open Problems}\label{sec:open}
+
+Together with \cite{ErikssonC11}, Theorems~\ref{thm:proj_inv}--\ref{thm:simplex_sos} paint a remarkably sharp geometric map of Schur-multiplier entropic Ricci curvature:
+\begin{itemize}[nosep]
+\item \emph{Linear Bakry--\'Emery positivity} lives in projective geometry ($\PGL_{r+1}(\R)$-invariant), reaching its unconditional $2^r$ ceiling across an expanding Cayley--Bacharach moduli space governed by the exact Jacobian--Hessian law $4\lambda_{\min}(J_i^T \mathcal{H}^{-1} J_i)$.
+\item \emph{Linear operator SOS lifting to Kubo--Ando curvature}, by contrast, lives strictly in affine geometry: Theorem~\ref{thm:sos_rigidity} proves that two-sided linear edge-multiplier SOS factorizations break immediately upon leaving affine parallelepipeds on $2^r$-point configurations (or upon introducing any non-parallelogram coplanar $4$-tuple), even though hereditary lifting and the unified $K_d$ SOS still guarantee strictly positive universal Kubo--Ando curvature and $\CMLSI$ on every simplex in every $\R^r$ (and exact sharpness on all $M(Q_r)$, $O\,\diag(\lambda)\beta_r$, $K_d$, right triangles, and orthogonal-corner simplices).
+\end{itemize}
+
+Two sharp open problems remain:
+\begin{enumerate}[label=\textbf{Open Problem \arabic*.},leftmargin=*,nosep]
+\item \textbf{Nonlinear / Coupled-$(Z, W)$ Proof of Universal Kubo--Ando Equivalence:} Theorem~\ref{thm:sos_rigidity} proves that any affirmative resolution of $\GE_\Lambda^{\cb}(\kappa_{\BE}^{\cb}(\mathcal{L}_V), \infty)$ on non-parallelogram quadrilaterals (e.g.\ trapezoids, kites, concave darts) or curved Cayley--Bacharach $8$-tuples \emph{must} move beyond linear edge-multiplier SOS factorizations $R(b)$ (for instance via a nonlinear or $\rho$-dependent coupling between $Z_\alpha$ and $W_\alpha$). Does $\kappa_{\CM,\Lambda}^{\cb}(\mathcal{L}_V) = \kappa_{\BE}^{\cb}(\mathcal{L}_V)$ hold universally for all finite $V \subset \R^r$ (supported by zero violations across deep boundary optimizations down to $\lambda_{\min}(\rho) \sim 10^{-12}$ on extreme obtuse triangles and ancilla $k = 2$), or does a high-dimensional/curved counterexample exist?
+\item \textbf{Excess-Intersection Drop Below $2^r$ in $r \ge 4$:} Does every $2^r$-point configuration $V \subset \R^r$ ($r \ge 4$) with $\kappa_{\BE}^{\cb}(\mathcal{L}_V) > 0$ necessarily have zero-dimensional quadric intersection $Z^{(v_1)} = \{F_1 = \dots = F_r = 0\} \subset \PP^r_{\C}$ (closing the converse of Theorem~\ref{thm:cb_moduli}(ii) unconditionally for all $r \ge 4$)?
+\end{enumerate}
+
+\section{Layered Verification Architecture}\label{sec:verification}
+
+Our analytic proofs are backed by two independent machine-checked verification layers in the public MIT repository \url{https://github.com/lluiseriksson/projective-cayley-bacharach-ricci}: Layer~1 (16 standalone \texttt{Init}-only Lean~4.36.0 theorems) formalizes the scalar algebraic, polynomial, and combinatorial cores, while Layer~2 (an AST-audited pure-\texttt{Fraction} Python verifier) audits all exact rational matrix $LDL^T$ PSD, Jacobian--Hessian, coplanarity-determinant, left-nullspace obstruction, and Kubo--Ando SOS certificates over $\Q$.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.3cm} @{}}
+\toprule
+\textbf{Result} & \textbf{Analytic Proof (Paper)} & \textbf{Layer 1 (Lean~4.36.0, scalar cores)} & \textbf{Layer 2 (Zero-Float Python, exact matrices)} \\
+\midrule
+Thm~\ref{thm:proj_inv} ($\PGL_{r+1}$ invariance \& shift) & All $r \ge 1$, pure perspective $\Phi_c$ + $\Aff(r)$ decomposition & \texttt{projective\_\allowbreak rank2\_\allowbreak shift\_\allowbreak identity}, \texttt{projective\_\allowbreak quadric\_\allowbreak homogenization} & \texttt{cert\_1}: exact rank-$2$ shift + Gram/JH match on $\Phi_c(Q_2), \Phi_c(Q_3), \Phi_c(Q_4)$ \\
+Thm~\ref{thm:cb_moduli} (CB moduli \& JH law) & Koszul $\dim I(V)_2 = r$, all $r \ge 1$ JH law, moduli excess $r \ge 3$ & \texttt{quadrilateral\_\allowbreak quadrics\_*}, \texttt{cayley\_\allowbreak bacharach\_\allowbreak moduli\_*}, \texttt{galois\_cb\_*}, \texttt{quadrilateral\_\allowbreak hessian\_*} & \texttt{cert\_2} \& \texttt{cert\_3}: Galois $V_{\mathrm{CB}}$ ($70/70$ nonzero dets, exact JH=Gram), $5$ rational quadrilaterals \\
+Thm~\ref{thm:sos_rigidity} (Involution \& parallelogram no-go) & Simultaneous involution diag.\ + RREF left-nullspace + $2$-plane proj. & \texttt{canonical\_edge\_\allowbreak involution\_iff}, \texttt{involution\_sign\_\allowbreak collapse}, \texttt{two\_sided\_sos\_\allowbreak parallelogram\_only} & \texttt{cert\_2} \& \texttt{cert\_3}: $(J_0^{-1}J_1)^2 \neq I_3$ on $V_{\mathrm{CB}}$; exact RREF obstructions ($-3, -\frac{3}{2}, -4$) on non-parallelograms \\
+Thm~\ref{thm:simplex_sos} (Hereditary \& unified $K_d$ SOS) & Principal submatrices, all-$d$ $K_d$ spectrum, $\Aff(r)$ transport & 7 scalar theorems (\texttt{kd\_sos\_*}, \texttt{right\_triangle\_*}, \texttt{ortho\_tetrahedron\_*}, \texttt{k3\_sos\_beats\_*}, \texttt{simplex\_max\_*}) & \texttt{cert\_4} \& \texttt{cert\_5}: full $LDL^T$ SOS on $K_2$--$K_6$, right $(3,4,5)$, $(2,3,5)$ tet, obtuse $(5,5,8)$, general $3$D tet \\
+\bottomrule
+\end{tabular}
+\caption{Layered epistemic verification boundary separating paper-level proofs, standalone \texttt{Init}-only Lean~4.36.0 scalar core theorems (16/16 passing \texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 \texttt{native\_decide}), and AST-audited pure-\texttt{Fraction} Python matrix certificates (\texttt{ZERO\_FLOAT\_AST\_CLEAN}).}
+\label{tab:verification}
+\end{table}
+
+\begin{itemize}[nosep]
+\item \textbf{Layer 1 (\texttt{lean/\allowbreak ProjectiveCayleyBacharachRicci.lean}):} 16 standalone zero-Mathlib (\texttt{Init}-only) Lean~4.36.0 theorems compiling cleanly under \texttt{lean -DwarningAsError=true} with 0 \texttt{sorry}, 0 warnings, 0 \texttt{native\_decide}, and no custom axioms.
+\item \textbf{Layer 2 (\texttt{verify/\allowbreak verify\_\allowbreak zero\_\allowbreak float.py}):} Pure Python standard library (\texttt{fractions.\allowbreak Fraction} only; passing its own AST self-audit \texttt{ZERO\_FLOAT\_AST\_CLEAN}), executing 5 exact rational suites (\texttt{cert\_1}--\texttt{cert\_5}) in $<1$\,s and generating \texttt{verify/\allowbreak c12\_exact\_certificate.json} with
+\begin{center}
+\footnotesize\texttt{master\_sha256 = c1def9549e91721e161832deba08612fee6d24106bcf0de1a0aa2aa6460e0651}.
+\end{center}
+\end{itemize}
+
+\begin{thebibliography}{10}
+
+\bibitem{Schoenberg1938}
+I.~J. Schoenberg,
+\emph{Metric spaces and positive definite functions},
+Trans. Amer. Math. Soc. \textbf{44} (1938), 522--536.
+
+\bibitem{Hartshorne1977}
+R.~Hartshorne,
+\emph{Algebraic Geometry},
+Graduate Texts in Mathematics \textbf{52}, Springer-Verlag, New York, 1977.
+
+\bibitem{GriffithsHarris1978}
+P.~Griffiths and J.~Harris,
+\emph{Principles of Algebraic Geometry},
+Wiley-Interscience, New York, 1978.
+
+\bibitem{KuboAndo1980}
+F.~Kubo and T.~Ando,
+\emph{Means of positive linear operators},
+Math. Ann. \textbf{246} (1980), 205--224.
+
+\bibitem{Eisenbud1995}
+D.~Eisenbud,
+\emph{Commutative Algebra with a View Toward Algebraic Geometry},
+Graduate Texts in Mathematics \textbf{150}, Springer-Verlag, New York, 1995.
+
+\bibitem{CarlenMaas2017}
+E.~A. Carlen and J.~Maas,
+\emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance},
+J. Funct. Anal. \textbf{273} (2017), 1810--1869.
+
+\bibitem{WirthZhang2021}
+M.~Wirth and H.~Zhang,
+\emph{Complete gradient estimates of quantum Markov semigroups},
+Comm. Math. Phys. \textbf{387} (2021), 761--791.
+
+\bibitem{MunchWirthZhang2024}
+F.~M\"unch, M.~Wirth, and H.~Zhang,
+\emph{Complete Ricci curvature bounds for quantum Markov semigroups},
+arXiv:2402.07855 (2024).
+
+\bibitem{ErikssonC11}
+L.~Eriksson,
+\emph{Exact Hadamard-square entropic Ricci curvature of Schur multiplier quantum Markov semigroups: zero entanglement gap, Veronese--B\'ezout $2^r$ rigidity, and universal Kubo--Ando bounds},
+AIRR.SCIENCE \texttt{ARR-2026-509WYBT8PJ953AWW} v1 (2026).
+
+\end{thebibliography}
+
+\end{document}
