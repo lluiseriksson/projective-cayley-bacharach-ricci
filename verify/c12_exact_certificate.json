@@ -54,6 +54,7 @@
       "gram_matches_jh_bracket": true,
       "kappa_lower_exact": "221/64000",
       "kappa_upper_exact": "443/128000",
+      "no_points_at_infinity_bezout_const": 18145,
       "nonzero_coplanarity_dets": 70,
       "not_projectively_equivalent_to_Q3": true,
       "quadric_space_dim": 3,
@@ -63,6 +64,7 @@
       "concave_dart_m1_m1": {
         "a": "-1",
         "b": "-1",
+        "explicit_psd_sos_certified": false,
         "kappa_lower_exact": "81901/409600",
         "kappa_upper_exact": "823/4096",
         "obstruction_witness": "-4",
@@ -71,6 +73,7 @@
       "kite_3_2_3_2": {
         "a": "3/2",
         "b": "3/2",
+        "explicit_psd_sos_certified": false,
         "kappa_lower_exact": "71921/81920",
         "kappa_upper_exact": "90001/102400",
         "obstruction_witness": "-3/2",
@@ -79,22 +82,56 @@
       "parallelogram_1_1": {
         "a": "1",
         "b": "1",
+        "explicit_psd_sos_certified": true,
         "kappa_lower_exact": "10237/10240",
         "kappa_upper_exact": "409879/409600",
+        "obstruction_witness": "0",
+        "two_sided_sos_feasible": true
+      },
+      "parallelogram_1_m1": {
+        "a": "1",
+        "b": "-1",
+        "explicit_psd_sos_certified": true,
+        "kappa_lower_exact": "13393/102400",
+        "kappa_upper_exact": "53971/409600",
         "obstruction_witness": "0",
         "two_sided_sos_feasible": true
       },
       "parallelogram_m1_1": {
         "a": "-1",
         "b": "1",
+        "explicit_psd_sos_certified": true,
         "kappa_lower_exact": "13393/102400",
         "kappa_upper_exact": "53971/409600",
         "obstruction_witness": "0",
         "two_sided_sos_feasible": true
       },
+      "proj_Q2_reflection_neg2e1": {
+        "c": [
+          "-2",
+          "0"
+        ],
+        "is_affine_parallelogram": true,
+        "two_sided_sos_feasible": true
+      },
+      "symbolic_Z_ab_polynomial_obstruction_verified": {
+        "exact_four_cubics_certified": true,
+        "identically_zero_in_Z_ab_32": true,
+        "nnz_counts": [
+          20,
+          20,
+          26
+        ],
+        "vectors_checked": [
+          "c_tilde_0",
+          "c_tilde_1",
+          "c_tilde_4"
+        ]
+      },
       "trapezoid_2_1": {
         "a": "2",
         "b": "1",
+        "explicit_psd_sos_certified": false,
         "kappa_lower_exact": "27233/81920",
         "kappa_upper_exact": "34141/102400",
         "obstruction_witness": "-3",
@@ -167,5 +204,5 @@
       }
     }
   },
-  "master_sha256": "c1def9549e91721e161832deba08612fee6d24106bcf0de1a0aa2aa6460e0651"
+  "master_sha256": "cfb83cb24a43e359251560a992702247b4927276624bd3919309d8917a3ab059"
 }

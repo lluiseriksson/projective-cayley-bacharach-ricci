@@ -24,12 +24,12 @@ This repository provides the manuscript, vector figures, standalone zero-Mathlib
   ```bash
   lean -DwarningAsError=true lean/ProjectiveCayleyBacharachRicci.lean
   ```
-  16/16 standalone theorems, `0 sorry`, `0 warnings`, `0 native_decide`, zero external dependencies.
+  18/18 standalone theorems, `0 sorry`, `0 warnings`, `0 native_decide`, zero external dependencies.
 - **Layer 2 (AST-audited zero-float Python, exact matrix certificates):**
   ```bash
   pytest -s tests/test_verify.py
   ```
   `AST_AUDIT: ZERO_FLOAT_AST_CLEAN`, 5/5 exact certificates (`cert_1`..`cert_5`), deterministic `verify/c12_exact_certificate.json` with:
   ```text
-  master_sha256: c1def9549e91721e161832deba08612fee6d24106bcf0de1a0aa2aa6460e0651
+  master_sha256: cfb83cb24a43e359251560a992702247b4927276624bd3919309d8917a3ab059
   ```

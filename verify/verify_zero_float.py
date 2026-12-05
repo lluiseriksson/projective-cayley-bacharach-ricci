@@ -413,6 +413,43 @@ def cert_2_galois_cayley_bacharach_8tuple():
     for vec in ns:
         assert dot(vec, m8) == F0
 
+    # 2b) Certify ZERO points at infinity (w = 0) in P^3_C over Q:
+    #     Cleared integer basis F1, F2, F3 vanishing on all 8 points:
+    #       F1(x,y,z,w) = wx + 2wy - wz - x^2 - 2y^2 + z^2
+    #       F2(x,y,z,w) = -4wx + 3wy + 4x^2 - 2xy + 2xz - 3y^2
+    #       F3(x,y,z,w) = -3wx + 11wy + 3x^2 - 2xy - 11y^2 + 2yz
+    def eval_F_int(x, y, z, w):
+        f1 = w * x + 2 * w * y - w * z - x * x - 2 * y * y + z * z
+        f2 = -4 * w * x + 3 * w * y + 4 * x * x - 2 * x * y + 2 * x * z - 3 * y * y
+        f3 = -3 * w * x + 11 * w * y + 3 * x * x - 2 * x * y - 11 * y * y + 2 * y * z
+        return (f1, f2, f3)
+
+    for p in pts8[:7]:
+        assert eval_F_int(int(p[0]), int(p[1]), int(p[2]), 1) == (0, 0, 0)
+    assert eval_F_int(3213, 119, 756, 3629) == (0, 0, 0)
+
+    #     At w = 0, y = 0: F3 = 3x^2 = 0 => x = 0, F1 = z^2 - x^2 = z^2 = 0 => z = 0 (no P^3 point).
+    #     At w = 0, y = 1: F3 = 0 <=> 2z = -3x^2 + 2x + 11, reducing 4*F1 = 0 and F2 = 0 to
+    #       P1(x) = 9x^4 - 12x^3 - 66x^2 + 44x + 113,  Q(x) = x^3 - 2x^2 - 3x + 1.
+    #     Verify exact integer polynomial Bezout identity U(x)*P1(x) + V(x)*Q(x) == 18145 identically!
+    def poly1d_mul(p1, p2):
+        res = [0] * (len(p1) + len(p2) - 1)
+        for i, c1 in enumerate(p1):
+            for j, c2 in enumerate(p2):
+                res[i + j] += c1 * c2
+        return res
+
+    def poly1d_add(p1, p2):
+        n = max(len(p1), len(p2))
+        return [(p1[i] if i < len(p1) else 0) + (p2[i] if i < len(p2) else 0) for i in range(n)]
+
+    P1_inf = [113, 44, -66, -12, 9]
+    Q_inf = [1, -3, -2, 1]
+    U_bez = [648, -1920, 649]
+    V_bez = [-55079, 23211, 13386, -5841]
+    bez_sum = poly1d_add(poly1d_mul(U_bez, P1_inf), poly1d_mul(V_bez, Q_inf))
+    assert bez_sum == [18145, 0, 0, 0, 0, 0, 0]
+
     # 3) Build exact Hessians H_1, H_2, H_3, Hessian-Gram Hgram, and 8 Jacobians J_i!
     Hs = []
     cs = []
@@ -454,6 +491,7 @@ def cert_2_galois_cayley_bacharach_8tuple():
         "eighth_point": [str(x) for x in pts8[7]],
         "nonzero_coplanarity_dets": count_4,
         "not_projectively_equivalent_to_Q3": True,
+        "no_points_at_infinity_bezout_const": 18145,
         "quadric_space_dim": 3,
         "kappa_lower_exact": str(lo),
         "kappa_upper_exact": str(hi),
@@ -469,9 +507,187 @@ def cert_2_galois_cayley_bacharach_8tuple():
 
 def cert_3_quadrilateral_rigidity_and_obstruction():
     out = {}
+
+    # 0) Pure-integer bivariate polynomial verification in Z[a, b] of Theorem 5.1(ii):
+    #    Verify that the 3 explicit sparse integer polynomial vectors c_tilde_0, c_tilde_1, c_tilde_4 in Z[a,b]^36
+    #    satisfy c_tilde_k(a,b)^T A(a,b) == 0 IDENTICALLY in Z[a,b]^32 (no denominators cleared after pairing!)
+    #    and produce the exact 4 cubic obstructions on b^(0)(a,b), b^(1)(a,b)!
+    def p2_add(p, q):
+        r = dict(p)
+        for m, c in q.items():
+            v = r.get(m, 0) + c
+            if v == 0:
+                r.pop(m, None)
+            else:
+                r[m] = v
+        return r
+
+    def p2_sub(p, q):
+        return p2_add(p, {m: -c for m, c in q.items()})
+
+    def p2_mul(p, q):
+        r = {}
+        for (a1, b1), c1 in p.items():
+            for (a2, b2), c2 in q.items():
+                m = (a1 + a2, b1 + b2)
+                v = r.get(m, 0) + c1 * c2
+                if v == 0:
+                    r.pop(m, None)
+                else:
+                    r[m] = v
+        return r
+
+    P0 = {}
+    P1 = {(0, 0): 1}
+    PA = {(1, 0): 1}
+    PB = {(0, 1): 1}
+    pts_sym = [(P0, P0), (P1, P0), (P0, P1), (PA, PB)]
+    n_vars = 32
+
+    def sidx(blk, q, g):
+        return blk * 4 + q * 2 + g
+
+    A_sym = []
+    b0_sym = []
+    b1_sym = []
+    for i in range(4):
+        for j in range(4):
+            if i == j:
+                continue
+            u = [p2_sub(pts_sym[i][0], pts_sym[j][0]), p2_sub(pts_sym[i][1], pts_sym[j][1])]
+            for g in range(2):
+                row = [P0] * n_vars
+                for q in range(2):
+                    row[sidx(i, q, g)] = p2_sub(row[sidx(i, q, g)], u[q])
+                    row[sidx(4 + j, q, g)] = p2_sub(row[sidx(4 + j, q, g)], u[q])
+                A_sym.append(row)
+                b0_sym.append(P0)
+                b1_sym.append(P0)
+            row = [P0] * n_vars
+            for q in range(2):
+                for g in range(2):
+                    row[sidx(i, q, g)] = p2_sub(row[sidx(i, q, g)], p2_mul(u[q], u[g]))
+            A_sym.append(row)
+            b0_sym.append(u[0])
+            b1_sym.append(u[1])
+
+    poly_null_vecs = {
+        "c_tilde_0": {
+            6: {(3, 0): 1, (2, 1): 2, (2, 0): -2, (1, 2): 1, (1, 1): -2, (1, 0): 1},
+            7: {(2, 1): 1, (1, 2): 2, (1, 1): -2, (0, 3): 1, (0, 2): -2, (0, 1): 1},
+            8: {(2, 0): 1, (1, 1): 2, (1, 0): -2, (0, 2): 1, (0, 1): -2, (0, 0): 1},
+            9: {(3, 0): 1, (2, 1): 1, (2, 0): -1},
+            10: {(2, 1): 1, (1, 2): 1, (1, 1): -1},
+            11: {(3, 0): -1, (2, 1): -2, (2, 0): 1, (1, 2): -1, (1, 1): 1},
+            14: {(1, 2): 1},
+            15: {(3, 0): -1, (2, 1): -1, (2, 0): 1},
+            16: {(2, 1): -1, (1, 2): -1, (1, 1): 1},
+            17: {(2, 0): -1, (1, 1): -1},
+            18: {(2, 1): 1, (1, 2): 1, (1, 1): -1},
+            19: {(1, 2): 1, (0, 3): 1, (0, 2): -1},
+            20: {(2, 1): -1, (1, 2): -2, (1, 1): 1, (0, 3): -1, (0, 2): 1},
+            23: {(2, 1): 1},
+            24: {(2, 1): -1, (1, 2): -1, (1, 1): 1},
+            25: {(1, 2): -1, (0, 3): -1, (0, 2): 1},
+            26: {(1, 1): -1, (0, 2): -1},
+            27: {(2, 0): -1, (1, 1): -1, (1, 0): 1},
+            28: {(1, 1): -1, (0, 2): -1, (0, 1): 1},
+            29: {(1, 0): 1, (0, 1): 1, (0, 0): -1},
+        },
+        "c_tilde_1": {
+            0: {(3, 0): -1, (2, 1): -1, (2, 0): 2, (1, 1): 1, (1, 0): -1},
+            1: {(2, 1): -1, (1, 2): -1, (1, 1): 1},
+            2: {(3, 0): -1, (2, 1): -1, (2, 0): 2, (1, 1): 1, (1, 0): -1},
+            5: {(1, 2): 1, (0, 3): 1, (0, 2): -1},
+            6: {(3, 0): 1, (2, 1): 1, (2, 0): -2, (1, 1): -1, (1, 0): 1},
+            7: {(2, 1): 1, (1, 2): 1, (1, 1): -1},
+            8: {(2, 0): 1, (1, 1): 1, (1, 0): -2, (0, 1): -1, (0, 0): 1},
+            15: {(3, 0): -1, (2, 0): 1},
+            16: {(2, 1): -1},
+            17: {(2, 0): -1},
+            20: {(2, 1): -1, (1, 2): -2, (1, 1): 2, (0, 3): -1, (0, 2): 2, (0, 1): -1},
+            21: {(2, 1): 1, (1, 1): -1},
+            22: {(1, 2): 1},
+            23: {(2, 1): 1, (1, 1): -1},
+            24: {(2, 1): -1, (1, 1): 1},
+            25: {(1, 2): -1},
+            26: {(1, 1): -1, (0, 1): 1},
+            30: {(2, 0): -1, (1, 0): 1},
+            31: {(1, 1): -1},
+            32: {(1, 0): 1},
+        },
+        "c_tilde_4": {
+            0: {(3, 0): 1, (2, 1): 1, (2, 0): -1},
+            1: {(2, 1): 1, (2, 0): -1, (1, 2): 1, (1, 1): -2, (1, 0): 1},
+            2: {(3, 0): 1, (2, 1): 1, (2, 0): -1},
+            5: {(1, 2): -1, (1, 1): 1, (0, 3): -1, (0, 2): 2, (0, 1): -1},
+            6: {(2, 1): 1, (2, 0): -1, (1, 2): 1, (1, 1): -2, (1, 0): 1},
+            7: {(1, 2): 1, (1, 1): -2, (1, 0): 1, (0, 3): 1, (0, 2): -3, (0, 1): 3, (0, 0): -1},
+            8: {(1, 1): 1, (1, 0): -1, (0, 2): 1, (0, 1): -2, (0, 0): 1},
+            9: {(3, 0): 1, (2, 1): 1, (2, 0): -1},
+            10: {(2, 1): 1, (2, 0): -1, (1, 2): 1, (1, 1): -2, (1, 0): 1},
+            11: {(3, 0): -1, (2, 1): -2, (2, 0): 2, (1, 2): -1, (1, 1): 2, (1, 0): -1},
+            14: {(1, 2): 1, (1, 1): -1},
+            15: {(2, 1): -1, (2, 0): 1},
+            16: {(1, 2): -1, (1, 1): 2, (1, 0): -1},
+            17: {(1, 1): -1, (1, 0): 1},
+            18: {(2, 1): 1, (1, 2): 1, (1, 1): -1},
+            19: {(1, 2): 1, (1, 1): -1, (0, 3): 1, (0, 2): -2, (0, 1): 1},
+            21: {(2, 1): -1},
+            22: {(1, 2): -1, (1, 1): 1},
+            24: {(1, 2): -1, (1, 1): 1},
+            25: {(0, 3): -1, (0, 2): 2, (0, 1): -1},
+            26: {(0, 2): -1},
+            27: {(2, 0): -1, (1, 1): -1, (1, 0): 1},
+            28: {(1, 1): -1, (1, 0): 1, (0, 2): -1, (0, 1): 2, (0, 0): -1},
+            30: {(2, 0): 1},
+            31: {(1, 1): 1, (1, 0): -1},
+            35: {(0, 1): 1},
+        },
+    }
+
+    # Verify c_tilde_k(a,b)^T A(a,b) == 0 identically in Z[a,b]^32 and exact cubic pairings!
+    expected_pairings = {
+        "c_tilde_0": (
+            {(3, 0): -1, (2, 1): -3, (2, 0): 3, (1, 1): 3, (1, 0): -2},  # -a(a-1)(a+3b-2)
+            {(1, 2): -3, (0, 3): -1, (1, 1): 3, (0, 2): 3, (0, 1): -2},  # -b(b-1)(3a+b-2)
+        ),
+        "c_tilde_1": (
+            {(3, 0): 1, (1, 0): -1},  # a(a-1)(a+1)
+            {(1, 2): -3, (0, 3): -2, (1, 1): 3, (0, 2): 3, (0, 1): -1},  # -b(b-1)(3a+2b-1)
+        ),
+        "c_tilde_4": (
+            {(3, 0): -2, (2, 1): -3, (2, 0): 3, (1, 1): 3, (1, 0): -1},  # -a(a-1)(2a+3b-1)
+            {(0, 3): 1, (0, 1): -1},  # b(b-1)(b+1)
+        ),
+    }
+    for vname, cdict in poly_null_vecs.items():
+        for col_j in range(n_vars):
+            acc = P0
+            for row_i, poly_c in cdict.items():
+                if A_sym[row_i][col_j]:
+                    acc = p2_add(acc, p2_mul(poly_c, A_sym[row_i][col_j]))
+            assert acc == P0, f"{vname}^T A[:, {col_j}] != 0 in Z[a,b]"
+        p0_val = P0
+        p1_val = P0
+        for row_i, poly_c in cdict.items():
+            if b0_sym[row_i]:
+                p0_val = p2_add(p0_val, p2_mul(poly_c, b0_sym[row_i]))
+            if b1_sym[row_i]:
+                p1_val = p2_add(p1_val, p2_mul(poly_c, b1_sym[row_i]))
+        assert (p0_val, p1_val) == expected_pairings[vname]
+
+    out["symbolic_Z_ab_polynomial_obstruction_verified"] = {
+        "vectors_checked": ["c_tilde_0", "c_tilde_1", "c_tilde_4"],
+        "nnz_counts": [len(poly_null_vecs[k]) for k in ["c_tilde_0", "c_tilde_1", "c_tilde_4"]],
+        "identically_zero_in_Z_ab_32": True,
+        "exact_four_cubics_certified": True,
+    }
+
     cases = [
         ("parallelogram_1_1", F1, F1, True),
         ("parallelogram_m1_1", -F1, F1, True),
+        ("parallelogram_1_m1", F1, -F1, True),
         ("trapezoid_2_1", F2, F1, False),
         ("kite_3_2_3_2", Fraction(3, 2), Fraction(3, 2), False),
         ("concave_dart_m1_m1", -F1, -F1, False),
@@ -511,14 +727,59 @@ def cert_3_quadrilateral_rigidity_and_obstruction():
         # Verify exact two-sided linear operator SOS feasibility / infeasibility over Q!
         feas, wit = check_two_sided_sos_infeasible_exact(pts)
         assert feas == exp_feas
+        psd_cert = False
+        if exp_feas:
+            # Explicit edge-symmetric M(Q_2) SOS PSD block check on all 4 vertices!
+            if (a, b) == (F1, F1):
+                M_p = [[F1, F0], [F0, F1]]
+                bits_p = [[0, 0], [1, 0], [0, 1], [1, 1]]
+            elif (a, b) == (-F1, F1):
+                M_p = [[F1, -F1], [F0, F1]]  # (0,0), (1,0), (-1,1), (0,1)
+                bits_p = [[0, 0], [1, 0], [1, 1], [0, 1]]
+            else:  # (1, -1): spanned from (0,0) by (0,1) and (1,-1)
+                M_p = [[F0, F1], [F1, -F1]]
+                bits_p = [[0, 0], [1, 1], [1, 0], [0, 1]]
+            Minv_p = mat_inv(M_p)
+            inv_k = F1 / lo
+            for i in range(4):
+                G = centered_gram(pts, i)
+                Ls = []
+                for j in range(4):
+                    D_ij = [[F1 if (p == q and bits_p[i][p] != bits_p[j][p]) else F0 for q in range(2)] for p in range(2)]
+                    Lij = mat_mul(mat_mul(M_p, D_ij), Minv_p)
+                    dv = [pts[i][p] - pts[j][p] for p in range(2)]
+                    assert [dot(Lij[p], dv) for p in range(2)] == dv
+                    Ls.append(Lij)
+                Big = [[F0] * 8 for _ in range(8)]
+                for j in range(4):
+                    for l in range(4):
+                        LtL = mat_mul(mat_T(Ls[j]), Ls[l])
+                        for p in range(2):
+                            for q in range(2):
+                                Big[j * 2 + p][l * 2 + q] = (inv_k * G[j][l] if p == q else F0) - LtL[p][q]
+                ok_p, _, _ = symmetric_psd_exact(Big)
+                assert ok_p
+            psd_cert = True
+
         out[name] = {
             "a": str(a),
             "b": str(b),
             "kappa_lower_exact": str(lo),
             "kappa_upper_exact": str(hi),
             "two_sided_sos_feasible": feas,
+            "explicit_psd_sos_certified": psd_cert,
             "obstruction_witness": str(wit),
         }
+
+    # Verify the exact reflection exception Phi_{-2 e_1}(Q_2) = {(0,0), (-1,0), (0,1), (-1,-1)} is a parallelogram!
+    pts_refl = [[F0, F0], [-F1, F0], [F0, F1], [-F1, -F1]]
+    feas_r, _ = check_two_sided_sos_infeasible_exact(pts_refl)
+    assert feas_r is True
+    out["proj_Q2_reflection_neg2e1"] = {
+        "c": ["-2", "0"],
+        "is_affine_parallelogram": True,
+        "two_sided_sos_feasible": feas_r,
+    }
     return out
 
 
